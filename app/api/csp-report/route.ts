@@ -21,12 +21,41 @@ const PER_MINUTE = 60;
 let windowStart = 0;
 let logged = 0;
 
+async function readBoundedText(request: Request, maxBytes: number): Promise<string | null> {
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > maxBytes) return null;
+  if (!request.body) {
+    const text = await request.text();
+    return text.length > maxBytes ? null : text;
+  }
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(merged);
+}
+
 export async function POST(request: Request) {
   const type = request.headers.get("content-type") ?? "";
   if (!/application\/(csp-report|reports\+json|json)/.test(type)) return new Response(null, { status: 415 });
 
-  const text = await request.text();
-  if (text.length > MAX_BYTES) return new Response(null, { status: 413 });
+  const text = await readBoundedText(request, MAX_BYTES);
+  if (text === null) return new Response(null, { status: 413 });
 
   let payload: unknown;
   try {

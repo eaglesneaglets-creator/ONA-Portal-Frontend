@@ -30,6 +30,7 @@ import {
   getRefreshToken,
   hasResumableSession,
   onTokensCleared,
+  refreshStore,
   setTokens,
 } from "@/lib/api/tokens";
 import type { Role } from "@/lib/auth/roles";
@@ -53,7 +54,7 @@ export interface User {
 
 interface AuthTokens {
   access: string;
-  refresh: string;
+  refresh?: string;
 }
 
 interface LoginResponse {
@@ -102,12 +103,11 @@ export const useAuthStore = create<AuthState>((set) => ({
     if (initialisePromise) return initialisePromise;
 
     initialisePromise = (async () => {
-      if (!hasResumableSession()) {
-        set({ user: null, status: "anonymous" });
-        return;
-      }
-
       try {
+        if (!hasResumableSession()) {
+          set({ user: null, status: "anonymous" });
+          return;
+        }
         // The access token died with the last page. Trade the refresh token
         // for a new one before asking who we are.
         await refreshAccessToken();
@@ -165,9 +165,9 @@ export const useAuthStore = create<AuthState>((set) => ({
     // out on this device, which is what they asked for.
     set({ user: null, status: "anonymous" });
 
-    if (refresh) {
+    if (refresh || refreshStore.isOpaque) {
       try {
-        await api.post("/auth/logout/", { refresh }, { retries: 0 });
+        await api.post("/auth/logout/", refresh ? { refresh } : {}, { retries: 0 });
       } catch {
         // Already signed out here; the token expires on its own.
       }

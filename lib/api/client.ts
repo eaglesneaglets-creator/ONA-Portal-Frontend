@@ -90,9 +90,12 @@ export function refreshAccessToken(): Promise<string> {
     try {
       response = await fetch(`${BASE_URL}/auth/refresh/`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Requested-With": "fetch",
+        },
         credentials: refreshStore.isOpaque ? "include" : "same-origin",
-        body: JSON.stringify(refresh ? { refresh } : {}),
+        body: JSON.stringify(refreshStore.isOpaque ? {} : refresh ? { refresh } : {}),
       });
     } catch (cause) {
       // A network failure is NOT a dead session. Clearing tokens here would
@@ -115,7 +118,7 @@ export function refreshAccessToken(): Promise<string> {
 
     // The backend rotates refresh tokens, so a new one usually comes back.
     // Storing it is what keeps the session alive past the refresh lifetime.
-    if (data.refresh) {
+    if (data.refresh || refreshStore.isOpaque) {
       setTokens({ access: data.access, refresh: data.refresh });
     } else {
       setAccessToken(data.access);
@@ -147,6 +150,9 @@ async function performRequest(path: string, options: RequestOptions): Promise<Re
   const finalHeaders = new Headers(headers);
   if (body !== undefined && !(body instanceof FormData)) {
     finalHeaders.set("Content-Type", "application/json");
+  }
+  if (path.startsWith("/auth/")) {
+    finalHeaders.set("X-Requested-With", "fetch");
   }
 
   if (!anonymous) {

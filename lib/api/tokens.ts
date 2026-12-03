@@ -47,44 +47,37 @@ export interface RefreshTokenStore {
   readonly isOpaque: boolean;
 }
 
-const STORAGE_KEY = "ona.refresh";
+const LEGACY_STORAGE_KEY = "ona.refresh";
+const SESSION_HINT_KEY = "ona.session";
 
-/** Current implementation. Replaced by CookieRefreshStore after the cutover. */
-const localStorageRefreshStore: RefreshTokenStore = {
-  isOpaque: false,
+/**
+ * Cookie-backed refresh store (`httpOnly` cookie `ona_refresh` managed by the
+ * backend). JavaScript never sees the refresh token; `localStorage` holds only
+ * a non-secret boolean hint (`ona.session`) so anonymous visitors do not fire
+ * unnecessary `/auth/refresh/` requests on boot, and cross-tab sign-out works.
+ */
+const cookieRefreshStore: RefreshTokenStore = {
+  isOpaque: true,
 
   get() {
-    // Guarded because this module is imported during server rendering,
-    // where localStorage does not exist.
-    if (typeof window === "undefined") return null;
-    try {
-      return window.localStorage.getItem(STORAGE_KEY);
-    } catch {
-      // Storage can throw in private mode or when disabled entirely.
-      // Failing to read a token is not worth crashing a page render for.
-      return null;
-    }
+    return null;
   },
 
   set(token) {
     if (typeof window === "undefined") return;
     try {
-      if (token === null) window.localStorage.removeItem(STORAGE_KEY);
-      else window.localStorage.setItem(STORAGE_KEY, token);
+      // Remove any pre-cutover refresh token left in localStorage.
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      if (token === null) window.localStorage.removeItem(SESSION_HINT_KEY);
+      else window.localStorage.setItem(SESSION_HINT_KEY, "1");
     } catch {
-      // Same reasoning. The session then lasts until the tab closes, which
-      // is degraded but working.
+      // Storage can throw in private mode or when disabled entirely.
+      // The session then lasts until the tab closes, which is degraded but working.
     }
   },
 };
 
-/**
- * The store the app uses.
- *
- * After the domain cutover this becomes a cookie-backed implementation with
- * isOpaque: true, and nothing else in the codebase changes.
- */
-export const refreshStore: RefreshTokenStore = localStorageRefreshStore;
+export const refreshStore: RefreshTokenStore = cookieRefreshStore;
 
 export function getRefreshToken(): string | null {
   return refreshStore.get();
@@ -94,10 +87,10 @@ function setRefreshToken(token: string | null): void {
   refreshStore.set(token);
 }
 
-/** Sign-in: store both. */
-export function setTokens(tokens: { access: string; refresh: string }): void {
+/** Sign-in / refresh: store access token in memory and mark session active. */
+export function setTokens(tokens: { access: string; refresh?: string }): void {
   setAccessToken(tokens.access);
-  setRefreshToken(tokens.refresh);
+  setRefreshToken(tokens.refresh ?? "cookie");
 }
 
 /** Sign-out, or a refresh that failed. Wipes both. */
@@ -121,11 +114,16 @@ export function clearTokens(): void {
 }
 
 // Another tab signed out (or its refresh was rejected and it cleared the
-// shared refresh token): end this tab's session too, rather than letting it
-// fail on its next request.
+// session hint): end this tab's session too, rather than letting it fail on its
+// next request. Also remove any legacy refresh token from pre-cutover sessions.
 if (typeof window !== "undefined") {
+  try {
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors in restricted contexts.
+  }
   window.addEventListener("storage", (event) => {
-    if (event.key === STORAGE_KEY && event.newValue === null) {
+    if (event.key === SESSION_HINT_KEY && event.newValue === null) {
       setAccessToken(null);
       for (const fn of CLEARED_LISTENERS) fn();
     }
@@ -135,10 +133,16 @@ if (typeof window !== "undefined") {
 /**
  * True when a session might be resumable.
  *
- * The access token is gone after a reload, so its absence says nothing. A
- * refresh token means it is worth attempting a refresh before deciding the
- * user is signed out.
+ * The access token is gone after a reload, so its absence says nothing. When
+ * `isOpaque` is true, the non-secret `ona.session` hint indicates an httpOnly
+ * refresh cookie is expected to exist.
  */
 export function hasResumableSession(): boolean {
-  return refreshStore.isOpaque || getRefreshToken() !== null;
+  if (!refreshStore.isOpaque) return getRefreshToken() !== null;
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(SESSION_HINT_KEY) === "1";
+  } catch {
+    return false;
+  }
 }

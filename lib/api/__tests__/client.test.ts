@@ -68,21 +68,26 @@ describe("refresh dedupe", () => {
     expect(refreshCalls).toBe(1);
   });
 
-  it("stores the rotated refresh token", async () => {
-    setTokens({ access: "expired", refresh: "old-refresh" });
+  it("keeps the session hint active and never stores refresh tokens in localStorage", async () => {
+    localStorage.setItem("ona.refresh", "legacy-token");
+    setTokens({ access: "expired" });
 
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => json({ access: "fresh", refresh: "rotated" })),
-    );
+    const fetchMock = vi.fn(async () => json({ access: "fresh" }));
+    vi.stubGlobal("fetch", fetchMock);
 
     await refreshAccessToken();
 
-    // The backend rotates on every refresh. Failing to store the new one
-    // means the next refresh presents a blacklisted token and the session
-    // dies exactly one refresh-lifetime later.
-    expect(localStorage.getItem("ona.refresh")).toBe("rotated");
+    expect(localStorage.getItem("ona.refresh")).toBeNull();
+    expect(localStorage.getItem("ona.session")).toBe("1");
     expect(getAccessToken()).toBe("fresh");
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("/auth/refresh/"),
+      expect.objectContaining({
+        credentials: "include",
+        headers: expect.objectContaining({ "X-Requested-With": "fetch" }),
+        body: "{}",
+      }),
+    );
   });
 
   it("allows a new refresh after a previous one failed", async () => {
@@ -109,7 +114,7 @@ describe("refresh dedupe", () => {
 
 describe("session handling", () => {
   it("clears tokens when the server rejects the refresh token", async () => {
-    setTokens({ access: "expired", refresh: "revoked" });
+    setTokens({ access: "expired" });
 
     vi.stubGlobal(
       "fetch",
@@ -118,11 +123,11 @@ describe("session handling", () => {
 
     await expect(refreshAccessToken()).rejects.toMatchObject({ code: "session_expired" });
     expect(getAccessToken()).toBeNull();
-    expect(localStorage.getItem("ona.refresh")).toBeNull();
+    expect(localStorage.getItem("ona.session")).toBeNull();
   });
 
   it("does NOT clear tokens when the network fails", async () => {
-    setTokens({ access: "expired", refresh: "still-valid" });
+    setTokens({ access: "expired" });
 
     vi.stubGlobal(
       "fetch",
@@ -134,8 +139,8 @@ describe("session handling", () => {
     await expect(refreshAccessToken()).rejects.toMatchObject({ code: "network_error" });
 
     // Signing someone out because their connection dropped is a bug, not
-    // a security measure. The token is still good.
-    expect(localStorage.getItem("ona.refresh")).toBe("still-valid");
+    // a security measure. The session is still good.
+    expect(localStorage.getItem("ona.session")).toBe("1");
   });
 
   it("does not try to refresh a login failure", async () => {
