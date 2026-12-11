@@ -117,7 +117,7 @@ export default function BusinessSettingsPage() {
         <div className="grid gap-8 max-lg:gap-4 lg:grid-cols-[200px_minmax(0,1fr)]">
           {/* Phones: a sticky, swipeable strip of sections (the edge fade says there
               are more); desktop: a sticky column. */}
-          <nav aria-label="Settings sections" className="sticky top-0 z-20 -mx-4 overflow-x-auto bg-surface-alt/95 md:top-14 px-4 py-2 backdrop-blur max-lg:scroll-fade-x lg:static lg:mx-0 lg:overflow-visible lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          <nav aria-label="Settings sections" className="sticky top-[env(safe-area-inset-top)] z-20 -mx-4 overflow-x-auto bg-surface-alt/95 md:top-14 px-4 py-2 backdrop-blur max-lg:scroll-fade-x lg:static lg:mx-0 lg:overflow-visible lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <ul className="flex gap-2 lg:sticky lg:top-6 lg:flex-col lg:gap-1">
               {SECTIONS.map((s) => (
                 <li key={s.id} className="flex-none">

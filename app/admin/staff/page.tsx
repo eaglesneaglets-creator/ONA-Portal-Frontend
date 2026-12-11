@@ -69,7 +69,7 @@ export default function AdminStaffPage() {
       ) : data.length === 0 ? (
         <EmptyState icon={UserCog} title="No staff accounts" body="Add the people who run bookings and payments." />
       ) : isMobile ? (
-        <ul className="grid gap-3">
+        <ul className="grid grid-cols-1 gap-3">
           {data.map((m) => (
             <li key={m.id} data-testid="staff-row" className="flex items-center gap-3 rounded-xl border border-border-default bg-surface p-4">
               <Person m={m} />

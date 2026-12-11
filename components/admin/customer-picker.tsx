@@ -60,7 +60,7 @@ export function CustomerPicker({
 
   const searching = query.trim().length >= 2;
   return (
-    <div className="grid gap-2">
+    <div className="grid grid-cols-1 gap-2">
       <Label htmlFor={id}>Find by name, email or phone</Label>
       <div className="relative">
         <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-mute" />
@@ -86,7 +86,7 @@ export function CustomerPicker({
                   className="flex min-h-11 w-full flex-col items-start px-4 py-2 text-left hover:bg-surface-alt"
                 >
                   <span className="font-bold text-ink">{c.name}</span>
-                  <span className="text-[13px] text-ink-dim">
+                  <span className="max-w-full text-[13px] text-ink-dim [overflow-wrap:anywhere]">
                     {c.email}
                     {c.phone ? ` · ${c.phone}` : ""}
                   </span>
