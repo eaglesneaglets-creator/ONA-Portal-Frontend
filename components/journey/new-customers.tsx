@@ -37,7 +37,7 @@ export function NewCustomersCard({ data }: { data: Overview }) {
     <Card className="mb-6" data-tour="new-customers" data-testid="new-customers">
       <CardHeader className="flex flex-row items-start justify-between gap-3">
         <div className="min-w-0">
-          <CardTitle className="flex items-center gap-2 text-[17px] font-black">
+          <CardTitle className="flex items-center gap-2 text-[17px] font-bold">
             <Sparkles aria-hidden="true" className="size-4 text-ona-red" />
             New customers
           </CardTitle>
@@ -75,7 +75,7 @@ export function NewCustomersCard({ data }: { data: Overview }) {
         </ol>
 
         <div>
-          <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.12em] text-ink-mute">Newest</p>
+          <p className="mb-2 text-[13px] font-bold text-ink-mute">Newest</p>
           {data.new_customers.length ? (
             <ul className="grid grid-cols-1 gap-1.5">
               {data.new_customers.map((c: RecentCustomer) => (
@@ -84,7 +84,7 @@ export function NewCustomersCard({ data }: { data: Overview }) {
                     href={`/admin/bookings?customer=${c.id}&when=all`}
                     className="flex min-h-12 items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface-alt"
                   >
-                    <span aria-hidden="true" className="grid size-9 flex-none place-items-center rounded-full bg-ona-gradient text-[12.5px] font-black text-white">
+                    <span aria-hidden="true" className="grid size-9 flex-none place-items-center rounded-full bg-ona-gradient text-[12.5px] font-bold text-white">
                       {initials(c.name)}
                     </span>
                     <span className="min-w-0 flex-1">

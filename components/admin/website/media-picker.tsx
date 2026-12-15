@@ -24,11 +24,11 @@ export function MediaPicker({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="text-[18px] font-black">{title}</DialogTitle>
+          <DialogTitle className="text-[18px] font-bold">{title}</DialogTitle>
           <DialogDescription>Upload a new photo, or pick one already in the media library.</DialogDescription>
         </DialogHeader>
         <MediaUpload compact onUploaded={(m) => onPick(m)} />
-        <h3 className="mt-2 text-[15px] font-black text-ink">In the library</h3>
+        <h3 className="mt-2 text-[15px] font-bold text-ink">In the library</h3>
         {/* Mounted with the dialog, so every opening lists the library afresh. */}
         <LibraryGrid onPick={onPick} />
       </DialogContent>

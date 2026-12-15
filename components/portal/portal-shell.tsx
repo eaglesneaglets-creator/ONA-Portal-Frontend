@@ -286,7 +286,7 @@ function TabBar({
           <div className="flex flex-col gap-4 overflow-y-auto px-4 pt-3">
             {more.map((group) => (
               <section key={group.label} className="flex flex-col gap-2">
-                <h2 className="px-1 text-[13px] font-bold tracking-[0.06em] text-ink-dim uppercase">{group.label}</h2>
+                <h2 className="px-1 text-[13px] font-bold text-ink-dim">{group.label}</h2>
                 {/* A grouped list, not a tile grid: any count fits without a
                     tile left alone on a row, and long labels never wrap. */}
                 <ul className="overflow-hidden rounded-2xl bg-surface-alt">
@@ -345,7 +345,7 @@ function MoreRow({ item, active, onNavigate }: { item: NavItem; active: boolean;
       {Icon ? <Icon aria-hidden="true" className="size-5 flex-none text-ona-blue" /> : null}
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
       {item.count ? (
-        <span className="grid h-[22px] min-w-[22px] place-items-center rounded-full bg-ona-red px-1.5 text-[12px] font-black text-white">
+        <span className="grid h-[22px] min-w-[22px] place-items-center rounded-full bg-ona-red px-1.5 text-[12px] font-bold text-white">
           {item.count}
           <span className="sr-only"> pending</span>
         </span>
@@ -362,7 +362,7 @@ function AccountRow({ role, onNavigate }: { role: Role; onNavigate: () => void }
   return (
     <div className="flex items-center gap-3 border-t border-border-soft pt-3">
       <Avatar className="size-10">
-        <AvatarFallback className="bg-ona-blue text-[15px] font-black text-white">{initials(name)}</AvatarFallback>
+        <AvatarFallback className="bg-ona-blue text-[15px] font-bold text-white">{initials(name)}</AvatarFallback>
       </Avatar>
       <span className="grid min-w-0 flex-1 leading-tight">
         <span className="truncate text-[16px] font-bold text-ink">{name}</span>
@@ -403,7 +403,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
           {Icon ? <Icon aria-hidden="true" /> : null}
           <span>{item.label}</span>
         </SidebarMenuButton>
-        <SidebarMenuBadge className="bg-surface-sunk text-[10px] font-bold uppercase tracking-wide text-ink-mute">
+        <SidebarMenuBadge className="bg-surface-sunk text-[10px] font-bold text-ink-mute">
           Soon
         </SidebarMenuBadge>
       </SidebarMenuItem>

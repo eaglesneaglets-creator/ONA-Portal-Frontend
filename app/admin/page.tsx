@@ -172,7 +172,7 @@ function Panel({
   return (
     <section aria-labelledby={id} data-tour={tour} className="min-w-0">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id={id} className="text-[17px] font-black tracking-tight text-ink">
+        <h2 id={id} className="text-[17px] font-bold tracking-tight text-ink">
           {title}
         </h2>
         {more ? (

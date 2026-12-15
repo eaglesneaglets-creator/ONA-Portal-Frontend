@@ -170,7 +170,7 @@ function ProfessionalDialog({
       {open ? (
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-[18px] font-black">
+            <DialogTitle className="text-[18px] font-bold">
               {existing ? `Edit ${existing.stage_name || existing.name}` : "Add a professional"}
             </DialogTitle>
             <DialogDescription>Contact details and notes stay with ONA. Customers see the stage name and skills.</DialogDescription>

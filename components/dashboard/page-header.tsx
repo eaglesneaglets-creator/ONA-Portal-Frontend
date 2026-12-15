@@ -32,7 +32,7 @@ export function PageHeader({
             {back.label}
           </Link>
         ) : null}
-        <h1 className="text-[clamp(24px,3.4vw,30px)] font-black leading-tight tracking-tight text-ink">
+        <h1 className="text-[clamp(24px,3.4vw,30px)] font-bold leading-tight tracking-tight text-ink">
           {title}
         </h1>
         {description ? <p className="mt-1 text-[14.5px] text-ink-dim">{description}</p> : null}

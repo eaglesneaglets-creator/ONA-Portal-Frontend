@@ -91,7 +91,7 @@ export function ReviewsEditor() {
         {editing !== null ? (
           <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
             <DialogHeader>
-              <DialogTitle className="text-[18px] font-black">{editing === "new" ? "Add a review" : "Edit review"}</DialogTitle>
+              <DialogTitle className="text-[18px] font-bold">{editing === "new" ? "Add a review" : "Edit review"}</DialogTitle>
               <DialogDescription>Quote it as written. Only publish reviews people really left for ONA.</DialogDescription>
             </DialogHeader>
             <ReviewForm

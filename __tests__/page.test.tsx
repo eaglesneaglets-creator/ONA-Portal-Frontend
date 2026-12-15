@@ -96,10 +96,29 @@ describe("Homepage", () => {
   it("shows real rooms with their API price, each booking straight into that room", async () => {
     await renderHome();
     const rooms = screen.getByRole("region", { name: "Pick your room" });
-    expect(within(rooms).getByText("GHS 200.00")).toBeTruthy();
+    expect(within(rooms).getByText("GHS 200")).toBeTruthy();
     expect(within(rooms).getByRole("link", { name: "Book Studio A — Live Room" }).getAttribute("href")).toBe(
       `/register?next=${encodeURIComponent("/customer/book?room=r1")}`,
     );
+  });
+
+  it("shows an example booking held by ONA, priced from a live hourly service", async () => {
+    catalogue.current = {
+      rooms: [ROOM],
+      engineers: [{ id: "e1", name: "Michael Kontor", bio: "", specialties: [] }],
+      services: [
+        { id: "s0", name: "Mixing", description: "", base_price_pesewas: 100000, base_price_display: "GHS 1,000.00", price_unit: "track", unit_label: "per track", category: "", duration_minutes: 60 },
+        { id: "s1", name: "Rehearsal Space", description: "", base_price_pesewas: 15000, base_price_display: "GHS 150.00", price_unit: "hour", unit_label: "per hour", category: "", duration_minutes: 60 },
+      ],
+      packages: [],
+      unavailable: false,
+    };
+    await renderHome();
+    const ticket = screen.getByText("Example booking").closest("figure") as HTMLElement;
+    // The first HOURLY service, two hours: 2 × GHS 150.
+    expect(within(ticket).getByText("GHS 300")).toBeTruthy();
+    expect(within(ticket).getByText("Held by ONA")).toBeTruthy();
+    expect(within(ticket).getByText(/Rehearsal Space · 2 hours · Michael Kontor/)).toBeTruthy();
   });
 
   it("says so plainly when the catalogue cannot be loaded", async () => {

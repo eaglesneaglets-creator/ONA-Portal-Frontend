@@ -137,7 +137,7 @@ export default function BusinessSettingsPage() {
               <Card key={s.id} id={s.id} className="scroll-mt-24 max-lg:scroll-mt-20">
                 <form onSubmit={(e) => { e.preventDefault(); void save(s, e.currentTarget); }} noValidate>
                   <CardHeader>
-                    <CardTitle className="text-[18px] font-black">{s.title}</CardTitle>
+                    <CardTitle className="text-[18px] font-bold">{s.title}</CardTitle>
                     <CardDescription>{s.description}</CardDescription>
                   </CardHeader>
                   <CardContent className="grid gap-5 pt-2">

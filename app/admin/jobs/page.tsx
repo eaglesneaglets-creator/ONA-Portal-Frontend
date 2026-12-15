@@ -178,7 +178,7 @@ export default function AdminJobsPage() {
         {editing !== null ? (
           <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg [&>*]:min-w-0">
             <DialogHeader>
-              <DialogTitle className="text-[18px] font-black">
+              <DialogTitle className="text-[18px] font-bold">
                 {editing === "new" ? "New job" : `${editing.reference} · ${editing.title}`}
               </DialogTitle>
               <DialogDescription>

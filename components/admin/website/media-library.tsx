@@ -75,7 +75,7 @@ export function MediaLibrary() {
         {editing ? (
           <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
             <DialogHeader>
-              <DialogTitle className="text-[18px] font-black">Image</DialogTitle>
+              <DialogTitle className="text-[18px] font-bold">Image</DialogTitle>
               <DialogDescription>
                 {editing.used_by.length ? `Shown on ${editing.used_by.join(" and ")}.` : "Not used on the site yet."}
               </DialogDescription>

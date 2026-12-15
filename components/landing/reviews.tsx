@@ -32,8 +32,8 @@ export function LandingReviews({
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-[40ch]">
-            <p className="mb-2 text-[12.5px] font-bold uppercase tracking-[0.14em] text-ona-red">Reviews</p>
-            <h2 id="reviews-h" className="text-[clamp(26px,3.6vw,38px)] font-black leading-tight tracking-tight text-ink">
+            <p className="mb-2 text-[14px] font-bold text-ona-red">Reviews</p>
+            <h2 id="reviews-h" className="text-[clamp(26px,3.6vw,38px)] font-bold leading-tight tracking-tight text-ink">
               What artists say about ONA
             </h2>
           </div>

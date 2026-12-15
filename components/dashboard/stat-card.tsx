@@ -51,7 +51,7 @@ export function StatCard({
         <Skeleton className={cn("my-2 h-8 w-16", brand && "bg-white/25")} />
       ) : (
         <p
-          className={cn("my-1.5 text-[32px] font-black leading-none tabular-nums", brand ? "text-white" : "text-ink")}
+          className={cn("my-1.5 text-[32px] font-bold leading-none tabular-nums", brand ? "text-white" : "text-ink")}
           data-testid={`stat-${label}`}
         >
           <Value value={value ?? "—"} />

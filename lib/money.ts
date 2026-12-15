@@ -21,6 +21,15 @@ export function parseGhsToPesewas(input: string): number | null {
   return cedis * 100 + pesewas;
 }
 
+/**
+ * "GHS 1,000.00" → "GHS 1,000" for public price lists, where whole-cedi
+ * prices read cleaner. Real pesewas ("GHS 12.50") are kept. Invoices and the
+ * console keep the server's full display string.
+ */
+export function shortGhs(display: string): string {
+  return display.replace(/\.00$/, "");
+}
+
 /** 15000 → "150.00" — for pre-filling an input, not for display. */
 export function pesewasToInput(pesewas: number): string {
   const whole = Math.floor(pesewas / 100);

@@ -120,7 +120,7 @@ export default function CustomerHome() {
           <section aria-labelledby="next-h" className="max-md:order-1 max-md:mb-4 lg:col-span-3">
             <Card className="h-full">
               <CardHeader>
-                <CardTitle id="next-h" className="text-[17px] font-black">
+                <CardTitle id="next-h" className="text-[17px] font-bold">
                   Next session
                 </CardTitle>
               </CardHeader>
@@ -175,7 +175,7 @@ export default function CustomerHome() {
           <section aria-labelledby="later-h" className="max-md:order-3 lg:col-span-2">
             <Card className="h-full">
               <CardHeader>
-                <CardTitle id="later-h" className="text-[17px] font-black">
+                <CardTitle id="later-h" className="text-[17px] font-bold">
                   Coming up
                 </CardTitle>
                 <CardAction>

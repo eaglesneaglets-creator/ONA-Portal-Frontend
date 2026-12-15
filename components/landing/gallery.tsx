@@ -22,8 +22,8 @@ export function LandingGallery({
     <section aria-labelledby="gallery-h" className={className}>
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="mb-10 max-w-[56ch]">
-          <p className="mb-2 text-[12.5px] font-bold uppercase tracking-[0.14em] text-ona-red">Inside ONA</p>
-          <h2 id="gallery-h" className="text-[clamp(26px,3.6vw,38px)] font-black leading-tight tracking-tight text-ink">
+          <p className="mb-2 text-[14px] font-bold text-ona-red">Inside ONA</p>
+          <h2 id="gallery-h" className="text-[clamp(26px,3.6vw,38px)] font-bold leading-tight tracking-tight text-ink">
             The rooms, the gear, the sessions
           </h2>
         </div>

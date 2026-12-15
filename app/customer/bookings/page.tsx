@@ -369,7 +369,7 @@ function CancelDialog({
       {b ? (
         <>
           <DialogHeader>
-            <DialogTitle className="text-[18px] font-black">Cancel {b.reference}?</DialogTitle>
+            <DialogTitle className="text-[18px] font-bold">Cancel {b.reference}?</DialogTitle>
             <DialogDescription>
               {b.room.name}, {fmtDay(b.start_at)} at {fmtTime(b.start_at)}. The slot is released for someone else.
               {b.paid_pesewas > 0 ? null : " No payment has been taken."}
@@ -418,7 +418,7 @@ function RescheduleDialog({
       {b ? (
         <>
           <DialogHeader>
-            <DialogTitle className="text-[18px] font-black">Reschedule {b.reference}</DialogTitle>
+            <DialogTitle className="text-[18px] font-bold">Reschedule {b.reference}</DialogTitle>
             <DialogDescription>
               Pick a new start — same room, engineer and length ({plural(hoursOf(b))}), same price. Accra time.
             </DialogDescription>

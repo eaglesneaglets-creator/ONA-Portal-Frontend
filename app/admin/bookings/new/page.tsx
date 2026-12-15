@@ -174,7 +174,7 @@ export default function NewBookingPage() {
           {/* Customer */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-[17px] font-black">Customer</CardTitle>
+              <CardTitle className="text-[17px] font-bold">Customer</CardTitle>
             </CardHeader>
             <CardContent>
               <Tabs value={mode} onValueChange={(v) => setMode(v as "existing" | "new")}>
@@ -218,7 +218,7 @@ export default function NewBookingPage() {
           {/* Session */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-[17px] font-black">Session</CardTitle>
+              <CardTitle className="text-[17px] font-bold">Session</CardTitle>
             </CardHeader>
             <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <PickField id="room" label="Room" value={room} onChange={setRoom}
@@ -267,7 +267,7 @@ export default function NewBookingPage() {
           {/* Professional */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-[17px] font-black">Professional (optional)</CardTitle>
+              <CardTitle className="text-[17px] font-bold">Professional (optional)</CardTitle>
             </CardHeader>
             <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <PickField id="pro" label="Session professional" value={pro} onChange={setPro}
@@ -289,7 +289,7 @@ export default function NewBookingPage() {
         <aside aria-label="Booking summary" className="lg:sticky lg:top-20">
           <Card>
             <CardHeader>
-              <CardTitle className="text-[17px] font-black">Summary</CardTitle>
+              <CardTitle className="text-[17px] font-bold">Summary</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4">
               <dl className="grid gap-1.5 text-[14px]">
@@ -318,7 +318,7 @@ export default function NewBookingPage() {
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-border-default bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(23,21,31,0.06)] md:hidden">
           <div className="min-w-0 flex-1">
             <p className="text-[12.5px] text-ink-dim">Estimated total</p>
-            <p className="truncate text-[19px] font-black tabular-nums text-ink">{estimate ? previewGhs(estimate) : "—"}</p>
+            <p className="truncate text-[19px] font-bold tabular-nums text-ink">{estimate ? previewGhs(estimate) : "—"}</p>
           </div>
           <Button type="submit" disabled={busy || !catalogue} className="h-12 flex-none px-5 text-[16px] font-bold">
             <CalendarPlus aria-hidden="true" />

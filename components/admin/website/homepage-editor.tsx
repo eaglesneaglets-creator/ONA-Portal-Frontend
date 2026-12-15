@@ -99,7 +99,7 @@ function HeroCard({ site, onSaved }: { site: AdminSite; onSaved: (s: AdminSite) 
     <Card>
       <form onSubmit={(e) => void save(e)} noValidate>
         <CardHeader>
-          <CardTitle className="text-[18px] font-black">Homepage hero</CardTitle>
+          <CardTitle className="text-[18px] font-bold">Homepage hero</CardTitle>
           <CardDescription>The photo and words at the top of the homepage. A blank field shows the built-in text in grey.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5 pt-2">
@@ -217,7 +217,7 @@ function GoogleCard({ site, onSaved }: { site: AdminSite; onSaved: (s: AdminSite
     <Card>
       <form onSubmit={(e) => void save(e)} noValidate>
         <CardHeader>
-          <CardTitle className="text-[18px] font-black">Google rating</CardTitle>
+          <CardTitle className="text-[18px] font-bold">Google rating</CardTitle>
           <CardDescription>
             Shown beside the reviews as a link to ONA on Google. Copy the numbers from ONA&apos;s Google listing now and then;
             leave both blank to hide it.

@@ -57,7 +57,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </span>
         </Link>
 
-        <h2 className="mb-7 max-w-[17ch] text-[clamp(24px,2.6vw,32px)] font-black leading-[1.15] tracking-tight">
+        <h2 className="mb-7 max-w-[17ch] text-[clamp(24px,2.6vw,32px)] font-bold leading-[1.15] tracking-tight">
           Book the room. Keep your money safe.
         </h2>
 

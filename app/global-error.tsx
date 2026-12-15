@@ -78,10 +78,8 @@ export default function GlobalError({
         <p
           style={{
             margin: "0 0 12px",
-            fontSize: "10.5px",
+            fontSize: "13px",
             fontWeight: 700,
-            letterSpacing: "0.16em",
-            textTransform: "uppercase",
             color: "#6B6878",
           }}
         >

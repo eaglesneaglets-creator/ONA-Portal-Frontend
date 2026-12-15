@@ -101,7 +101,7 @@ function PaymentReturn() {
           <h1
             ref={heading}
             tabIndex={-1}
-            className="mb-3 text-[clamp(22px,4vw,30px)] font-black leading-[1.15] tracking-tight text-ink outline-none"
+            className="mb-3 text-[clamp(22px,4vw,30px)] font-bold leading-[1.15] tracking-tight text-ink outline-none"
           >
             {view.title}
           </h1>

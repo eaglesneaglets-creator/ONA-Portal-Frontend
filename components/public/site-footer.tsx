@@ -24,7 +24,7 @@ export async function SiteFooter() {
             <Image src="/ona-icon.png" alt="" width={32} height={32} className="rounded-pill" />
             <span className="text-[15px] font-black tracking-[0.02em] text-ink">ONA Records</span>
           </div>
-          <p className="mb-2 text-[13px] italic text-ink-mute">Onyame Nsa Ano — the handiwork of God</p>
+          <p className="mb-2 text-[13px] text-ink-dim">Onyame Nsa Ano — the handiwork of God</p>
           <p className="max-w-[40ch] text-[14px] leading-relaxed text-ink-dim">
             A recording studio in Tema, with a marketplace of vetted creative professionals on
             the way.
@@ -32,7 +32,7 @@ export async function SiteFooter() {
         </div>
 
         <nav aria-labelledby="f-book">
-          <h2 id="f-book" className="mb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-ink-mute">
+          <h2 id="f-book" className="mb-3 text-[14px] font-bold text-ink">
             Book
           </h2>
           <ul className="space-y-0 text-[14px] md:space-y-2">
@@ -43,10 +43,10 @@ export async function SiteFooter() {
         </nav>
 
         <nav aria-labelledby="f-help">
-          <h2 id="f-help" className="mb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-ink-mute">
+          <h2 id="f-help" className="mb-3 text-[14px] font-bold text-ink">
             Help
           </h2>
-          <ul className="space-y-2 text-[14px] text-ink-dim">
+          <ul className="space-y-0 text-[14px] text-ink-dim md:space-y-2">
             <li><Link className="inline-flex min-h-11 items-center text-ink-dim hover:text-ink md:min-h-0" href="/#how">How booking works</Link></li>
             <li><Link className="inline-flex min-h-11 items-center text-ink-dim hover:text-ink md:min-h-0" href="/faqs">Questions</Link></li>
             <li><Link className="inline-flex min-h-11 items-center text-ink-dim hover:text-ink md:min-h-0" href="/contact">Contact</Link></li>
@@ -58,7 +58,7 @@ export async function SiteFooter() {
 
         {social.length ? (
           <nav aria-labelledby="f-follow">
-            <h2 id="f-follow" className="mb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-ink-mute">
+            <h2 id="f-follow" className="mb-3 text-[14px] font-bold text-ink">
               Follow ONA
             </h2>
             <ul className="space-y-0 text-[14px] md:space-y-2">

@@ -87,7 +87,7 @@ export function GalleryEditor() {
         {editing ? (
           <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
             <DialogHeader>
-              <DialogTitle className="text-[18px] font-black">Gallery photo</DialogTitle>
+              <DialogTitle className="text-[18px] font-bold">Gallery photo</DialogTitle>
               <DialogDescription>Removing it from the gallery keeps the image in the media library.</DialogDescription>
             </DialogHeader>
             <GalleryForm key={editing.id} item={editing} onCancel={() => setEditing(null)}

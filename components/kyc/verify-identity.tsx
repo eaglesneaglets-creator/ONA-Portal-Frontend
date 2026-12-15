@@ -118,7 +118,7 @@ function Intro({ previous, onStarted }: { previous: Verification | null; onStart
       <Card className="overflow-hidden">
         <div aria-hidden="true" className="h-1.5 bg-ona-gradient" />
         <CardHeader>
-          <CardTitle className="text-[20px] font-black tracking-tight">Confirm it&apos;s really you</CardTitle>
+          <CardTitle className="text-[20px] font-bold tracking-tight">Confirm it&apos;s really you</CardTitle>
           <CardDescription className="text-[14.5px]">
             A one-time check with a government ID. It takes about three minutes on your phone.
           </CardDescription>
@@ -245,7 +245,7 @@ function Stepper({ step, v, onPick }: { step: number; v: Verification; onPick: (
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "grid size-6 flex-none place-items-center rounded-full text-[12px] font-black",
+                    "grid size-6 flex-none place-items-center rounded-full text-[12px] font-bold",
                     done ? "bg-ok text-white" : current ? "bg-ona-blue text-white" : "bg-surface-sunk text-ink-dim",
                   )}
                 >
@@ -352,7 +352,7 @@ function DetailsStep({ v, onChange, onNext }: { v: Verification; onChange: (m: M
     <Card>
       <form ref={formRef} onSubmit={(e) => void save(e)} noValidate>
         <CardHeader>
-          <CardTitle className="text-[18px] font-black">Your details</CardTitle>
+          <CardTitle className="text-[18px] font-bold">Your details</CardTitle>
           <CardDescription>Exactly as they appear on your ID, so the reviewer can match them.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
@@ -472,7 +472,7 @@ function IdStep({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-[18px] font-black">{passport ? "Your passport" : "Your Ghana Card"}</CardTitle>
+        <CardTitle className="text-[18px] font-bold">{passport ? "Your passport" : "Your Ghana Card"}</CardTitle>
         <CardDescription>Lay it flat in good light. All four corners in the frame, no glare across the words.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -519,7 +519,7 @@ function SelfieStep({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-[18px] font-black">A photo of you</CardTitle>
+        <CardTitle className="text-[18px] font-bold">A photo of you</CardTitle>
         <CardDescription>Face the camera in good light. No hat or sunglasses, nothing covering your face.</CardDescription>
       </CardHeader>
       <CardContent>
@@ -587,7 +587,7 @@ function ReviewStep({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-[18px] font-black">Check and send</CardTitle>
+        <CardTitle className="text-[18px] font-bold">Check and send</CardTitle>
         <CardDescription>Once sent, it is locked while a reviewer looks at it.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -643,7 +643,7 @@ function Waiting({ v }: { v: Verification }) {
           <Clock3 className="size-6" />
         </span>
         <div>
-          <CardTitle className="text-[18px] font-black">We&apos;re checking your ID</CardTitle>
+          <CardTitle className="text-[18px] font-bold">We&apos;re checking your ID</CardTitle>
           <CardDescription className="mt-1 text-[14.5px]">
             A person at ONA reviews every check. The result will appear on this page.
           </CardDescription>
@@ -656,7 +656,7 @@ function Waiting({ v }: { v: Verification }) {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "grid size-7 flex-none place-items-center rounded-full text-[12px] font-black",
+                  "grid size-7 flex-none place-items-center rounded-full text-[12px] font-bold",
                   s.done ? "bg-ona-blue text-white" : "border border-border-default bg-surface text-ink-mute",
                 )}
               >
@@ -697,7 +697,7 @@ function Verified({ v }: { v: Verification }) {
           <BadgeCheck className="size-6" />
         </span>
         <div>
-          <CardTitle className="text-[18px] font-black">Your identity is verified</CardTitle>
+          <CardTitle className="text-[18px] font-bold">Your identity is verified</CardTitle>
           <CardDescription className="mt-1 text-[14.5px]">
             {v.full_name}
             {v.decided_at ? ` · verified on ${fmtDate(v.decided_at)}` : ""}. There is nothing more to do.
