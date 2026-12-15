@@ -33,7 +33,8 @@ export function isRole(value: unknown): value is Role {
  * This is a scope decision, not a permission one. Nothing here is security:
  * DRF still authorises every endpoint against the database.
  */
-const DEFERRED_ROLES: readonly Role[] = ["professional"] as const;
+// Emptied in v0.2: professionals have their portal (docs/v0.2-professional-self-serve.md).
+const DEFERRED_ROLES: readonly Role[] = [];
 
 function isDeferredRole(role: Role): boolean {
   return DEFERRED_ROLES.includes(role);
@@ -58,7 +59,7 @@ const HOME_FOR: Record<Role, string> = {
 const PROTECTED: ReadonlyArray<{ prefix: string; roles: readonly Role[] }> = [
   { prefix: "/customer", roles: ["customer"] },
   { prefix: "/welcome", roles: ["customer"] },
-  { prefix: "/pro", roles: [] },
+  { prefix: "/pro", roles: ["professional"] },
   { prefix: "/admin", roles: ["admin"] },
 ];
 

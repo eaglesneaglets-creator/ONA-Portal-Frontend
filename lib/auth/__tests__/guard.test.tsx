@@ -130,16 +130,11 @@ describe("RequireAuth", () => {
       </RequireAuth>,
     );
 
-    // "/coming-soon", not "/pro": ADR-015 deferred the professional portal to
-    // v0.2, so a professional's home is the holding page for now.
-    expect(replace).toHaveBeenCalledWith("/coming-soon");
+    expect(replace).toHaveBeenCalledWith("/pro");
     expect(screen.queryByText("Customer dashboard")).toBeNull();
   });
 
-  it("does not render the deferred professional portal", () => {
-    // The portal exists in app/pro/ but its features ship in v0.2/v0.3. A
-    // professional who types the URL must be moved on, and must not see the
-    // shell even for a frame.
+  it("renders the professional portal for a professional (v0.2)", () => {
     pathname = "/pro";
     useAuthStore.setState({ user: userWith("professional"), status: "authenticated" });
 
@@ -149,8 +144,8 @@ describe("RequireAuth", () => {
       </RequireAuth>,
     );
 
-    expect(replace).toHaveBeenCalledWith("/coming-soon");
-    expect(screen.queryByText("Pro dashboard")).toBeNull();
+    expect(replace).not.toHaveBeenCalled();
+    expect(screen.getByText("Pro dashboard")).toBeTruthy();
   });
 });
 

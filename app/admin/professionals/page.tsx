@@ -28,6 +28,7 @@ import {
   type ProfessionalInput,
   type RateType,
 } from "@/lib/api/admin";
+import { ApiError } from "@/lib/api/errors";
 import { parseGhsToPesewas, pesewasToInput } from "@/lib/money";
 
 /**
@@ -81,7 +82,10 @@ export default function AdminProfessionalsPage() {
                   >
                     <span className="flex items-center justify-between gap-2">
                       <b className="text-ink">{p.stage_name || p.name}</b>
-                      {p.is_active ? null : <Badge variant="outline">Inactive</Badge>}
+                      <span className="flex gap-1">
+                        <AccountBadge account={p.account} />
+                        {p.is_active ? null : <Badge variant="outline">Inactive</Badge>}
+                      </span>
                     </span>
                     {p.stage_name ? <span className="block text-[13px] text-ink-mute">{p.name}</span> : null}
                     <span className="mt-1 block text-[13.5px] text-ink-dim">{p.rate_display}</span>
@@ -118,7 +122,10 @@ export default function AdminProfessionalsPage() {
                     {p.email ? <span className="block truncate">{p.email}</span> : null}
                   </TableCell>
                   <TableCell className="pr-4">
-                    {p.is_active ? <Badge className="bg-ok-bg text-ok">Active</Badge> : <Badge variant="outline">Inactive</Badge>}
+                    <span className="flex flex-wrap gap-1">
+                      {p.is_active ? <Badge className="bg-ok-bg text-ok">Active</Badge> : <Badge variant="outline">Inactive</Badge>}
+                      <AccountBadge account={p.account} />
+                    </span>
                   </TableCell>
                 </TableRow>
               ))}
@@ -137,6 +144,47 @@ export default function AdminProfessionalsPage() {
           refresh();
         }}
       />
+    </div>
+  );
+}
+
+function AccountBadge({ account }: { account: Professional["account"] }) {
+  if (account === "active") return <Badge className="bg-info-bg text-info">Signed up</Badge>;
+  if (account === "invited") return <Badge variant="outline">Invited</Badge>;
+  return null;
+}
+
+/** Give this professional a login linked to their record, or resend the invite (v0.2). */
+function SignIn({ pro }: { pro: Professional }) {
+  const [account, setAccount] = useState(pro.account);
+  const [busy, setBusy] = useState(false);
+  if (account === "active") {
+    return <p className="text-[13.5px] text-ink-dim">Signed up: they manage their own profile.</p>;
+  }
+  async function invite() {
+    setBusy(true);
+    try {
+      const r = await adminApi.inviteProfessional(pro.id);
+      toast.success(r.detail);
+      setAccount((a) => a ?? "invited");
+    } catch (err) {
+      toast.error(err instanceof ApiError ? err.formError : "Could not send the invite.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border-soft p-3">
+      <p className="min-w-0 flex-1 text-[13.5px] text-ink-dim">
+        {account === "invited"
+          ? "Invited: waiting for them to choose a password."
+          : pro.email
+            ? "No login yet. Invite them to build their own profile."
+            : "Add an email address to invite them to sign in."}
+      </p>
+      <Button type="button" variant="outline" className="h-11 md:h-9" disabled={busy || !pro.email} onClick={() => void invite()}>
+        {busy ? "Sending…" : account === "invited" ? "Resend invite" : "Invite to sign in"}
+      </Button>
     </div>
   );
 }
@@ -279,6 +327,7 @@ function ProfessionalForm({
         <input type="checkbox" checked={f.is_active} onChange={(e) => set("is_active", e.target.checked)} className="size-4 accent-ona-red" />
         Available for new sessions and jobs
       </label>
+      {existing ? <SignIn pro={existing} /> : null}
       <FormError message={error} />
       <DialogFooter>
         <Button type="button" variant="outline" className="h-11" disabled={busy} onClick={onCancel}>

@@ -90,6 +90,12 @@ export interface TabItem {
   icon: LucideIcon;
 }
 
+const SETTINGS_HREF: Record<Role, string> = {
+  admin: "/admin/settings",
+  customer: "/customer/settings",
+  professional: "/pro/settings",
+};
+
 const ROLE_LABEL: Record<Role, string> = {
   customer: "Workspace",
   professional: "Professional",
@@ -358,7 +364,7 @@ function AccountRow({ role, onNavigate }: { role: Role; onNavigate: () => void }
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const name = user?.display_name ?? "…";
-  const settingsHref = role === "admin" ? "/admin/settings" : role === "customer" ? "/customer/settings" : null;
+  const settingsHref = SETTINGS_HREF[role];
   return (
     <div className="flex items-center gap-3 border-t border-border-soft pt-3">
       <Avatar className="size-10">
@@ -468,7 +474,7 @@ function UserMenu({ role }: { role: Role }) {
             {role === "customer" || role === "admin" ? (
               <>
                 <DropdownMenuItem asChild className="min-h-11 md:min-h-8">
-                  <Link href={role === "admin" ? "/admin/settings" : "/customer/settings"}>
+                  <Link href={SETTINGS_HREF[role]}>
                     <Settings aria-hidden="true" />
                     {role === "admin" ? "Your account" : "Settings"}
                   </Link>

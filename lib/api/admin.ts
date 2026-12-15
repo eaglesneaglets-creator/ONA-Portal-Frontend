@@ -324,6 +324,8 @@ export interface Professional {
   email: string;
   notes: string;
   is_active: boolean;
+  /** Their login (v0.2): none yet, invited (no password chosen), or signed up. */
+  account: null | "invited" | "active";
   created_at: string;
   updated_at: string;
 }
@@ -442,6 +444,9 @@ export const adminApi = {
     api.post<Professional>("/admin/professionals/", input, { retries: 0 }),
   updateProfessional: (id: string, input: Partial<ProfessionalInput>) =>
     api.patch<Professional>(`/admin/professionals/${id}/`, input, { retries: 0 }),
+  /** Create their login (or resend the invite); the reply says which. */
+  inviteProfessional: (id: string) =>
+    api.post<{ detail: string }>(`/admin/professionals/${id}/invite/`, {}, { retries: 0 }),
 
   // Task 16 — manual money.
   recordPayment: (

@@ -1,45 +1,16 @@
-"use client";
+import type { Metadata, Viewport } from "next";
 
-import {
-  BadgeCheck,
-  FolderKanban,
-  Inbox,
-  LayoutDashboard,
-  MessageSquare,
-  UserRound,
-} from "lucide-react";
+import { sectionTitle } from "@/lib/page-title";
+import { PRIVATE_PAGE } from "@/lib/site";
 
-import { PortalShell, type NavGroup } from "@/components/portal/portal-shell";
-import { RequireAuth } from "@/lib/auth/guard";
+import ProShell from "./pro-shell";
 
-// Mirrors docs/design/pages/pro-dashboard.html.
-const GROUPS: NavGroup[] = [
-  {
-    label: "Work",
-    items: [
-      { href: "/pro", label: "Dashboard", icon: LayoutDashboard },
-      { href: "/pro/requests", label: "Open requests", icon: Inbox, pending: true },
-      { href: "/pro/projects", label: "My projects", icon: FolderKanban, pending: true },
-      { href: "/pro/messages", label: "Messages", icon: MessageSquare, pending: true },
-    ],
-  },
-  {
-    label: "Profile",
-    items: [
-      { href: "/pro/profile", label: "My profile", icon: UserRound, pending: true },
-      { href: "/pro/status", label: "Approval status", icon: BadgeCheck, pending: true },
-      // Settings belongs in the account menu at the foot of the sidebar, as
-      // on the other dashboards, once a professional settings page exists.
-    ],
-  },
-];
+// Server file for the tab title and viewport; the shell reads the signed-in user, so it is a client component.
+export const metadata: Metadata = { ...PRIVATE_PAGE, title: sectionTitle("Your workspace") };
 
-export default function ProLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <RequireAuth>
-      <PortalShell role="professional" groups={GROUPS}>
-        {children}
-      </PortalShell>
-    </RequireAuth>
-  );
+// As in the other portals: the phone tab bar pads itself clear of the iPhone home indicator.
+export const viewport: Viewport = { viewportFit: "cover" };
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <ProShell>{children}</ProShell>;
 }
