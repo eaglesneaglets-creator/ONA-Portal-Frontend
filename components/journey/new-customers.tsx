@@ -36,19 +36,22 @@ export function NewCustomersCard({ data }: { data: Overview }) {
   return (
     <Card className="mb-6" data-tour="new-customers" data-testid="new-customers">
       <CardHeader className="flex flex-row items-start justify-between gap-3">
-        <div>
-          <CardTitle className="flex items-center gap-2 text-[17px] font-black">
+        <div className="min-w-0">
+          <CardTitle className="flex items-center gap-2 text-[17px] font-bold">
             <Sparkles aria-hidden="true" className="size-4 text-ona-red" />
             New customers
           </CardTitle>
           <p className="mt-0.5 text-[13.5px] text-ink-dim">Joined in the last 30 days, and how far each has got.</p>
         </div>
-        <Link href="/admin/customers" className="inline-flex min-h-11 items-center gap-1 text-[13.5px] font-bold text-ona-blue hover:underline md:min-h-0">
+        <Link href="/admin/customers" className="inline-flex min-h-11 flex-none items-center gap-1 whitespace-nowrap text-[13.5px] font-bold text-ona-blue hover:underline md:min-h-0">
           All customers
           <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </CardHeader>
-      <CardContent className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      {/* grid-cols-1, not the implicit auto track: an auto track grows to the
+          longest unbreakable word (a long email in "Newest") and pushes the
+          funnel past the card edge on a phone. */}
+      <CardContent className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* The funnel: each bar is how many reached that stage. */}
         <ol className="grid gap-3" aria-label="Customer journey, last 30 days">
           {data.funnel.stages.map((s, i) => {
@@ -72,16 +75,16 @@ export function NewCustomersCard({ data }: { data: Overview }) {
         </ol>
 
         <div>
-          <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.12em] text-ink-mute">Newest</p>
+          <p className="mb-2 text-[13px] font-bold text-ink-mute">Newest</p>
           {data.new_customers.length ? (
-            <ul className="grid gap-1.5">
+            <ul className="grid grid-cols-1 gap-1.5">
               {data.new_customers.map((c: RecentCustomer) => (
                 <li key={c.id}>
                   <Link
                     href={`/admin/bookings?customer=${c.id}&when=all`}
                     className="flex min-h-12 items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface-alt"
                   >
-                    <span aria-hidden="true" className="grid size-9 flex-none place-items-center rounded-full bg-ona-gradient text-[12.5px] font-black text-white">
+                    <span aria-hidden="true" className="grid size-9 flex-none place-items-center rounded-full bg-ona-gradient text-[12.5px] font-bold text-white">
                       {initials(c.name)}
                     </span>
                     <span className="min-w-0 flex-1">

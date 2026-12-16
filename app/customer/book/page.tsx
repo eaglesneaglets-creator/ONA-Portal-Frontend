@@ -432,7 +432,7 @@ function BookFlow({ onAnother }: { onAnother: () => void }) {
                   onPick={pickRoom}
                   render={(r) => (
                     <>
-                      <b className="block text-[17px] font-black text-ink">{r.name}</b>
+                      <b className="block text-[17px] font-bold text-ink">{r.name}</b>
                       <span className="block text-[14px] font-bold text-ink">
                         Up to {r.capacity} {r.capacity === 1 ? "person" : "people"}
                         {r.hourly_rate_pesewas ? (
@@ -453,7 +453,7 @@ function BookFlow({ onAnother }: { onAnother: () => void }) {
                   onPick={pickEngineer}
                   render={(e) => (
                     <>
-                      <b className="block text-[17px] font-black text-ink">{e.name}</b>
+                      <b className="block text-[17px] font-bold text-ink">{e.name}</b>
                       {e.specialties.length ? (
                         <span className="mt-1 block text-[13.5px] text-ink-dim">{e.specialties.join(" · ")}</span>
                       ) : null}
@@ -474,9 +474,9 @@ function BookFlow({ onAnother }: { onAnother: () => void }) {
                   render={(s) => (
                     <>
                       {s.category ? (
-                        <span className="block text-[11.5px] font-bold uppercase tracking-[0.12em] text-ona-red">{s.category}</span>
+                        <span className="block text-[13px] font-bold text-ona-red">{s.category}</span>
                       ) : null}
-                      <b className="block text-[17px] font-black text-ink">{s.name}</b>
+                      <b className="block text-[17px] font-bold text-ink">{s.name}</b>
                       <span className="block text-[15px] font-bold text-ink">
                         {s.base_price_display} <span className="font-normal text-ink-mute">{s.unit_label}</span>
                       </span>
@@ -570,7 +570,7 @@ function StepHeading({ id, children }: { id?: string; children: React.ReactNode 
       id={id}
       data-step-heading
       tabIndex={-1}
-      className="mb-1 mt-4 text-[clamp(20px,3vw,24px)] font-black tracking-tight text-ink outline-none"
+      className="mb-1 mt-4 text-[clamp(20px,3vw,24px)] font-bold tracking-tight text-ink outline-none"
     >
       {children}
     </h2>
@@ -595,7 +595,7 @@ function Stepper({ step, onJump }: { step: number; onJump: (i: number) => void }
             >
               <span
                 className={cn(
-                  "grid size-8 flex-none place-items-center rounded-pill text-[13px] font-black transition-colors",
+                  "grid size-8 flex-none place-items-center rounded-pill text-[13px] font-bold transition-colors",
                   state === "current" && "bg-ona-red text-white ring-4 ring-ona-red/15",
                   state === "done" && "bg-ok text-white",
                   state === "todo" && "bg-surface-sunk text-ink-mute",
@@ -658,7 +658,7 @@ function Choose<T extends { id: string }>({
                   aria-pressed={on}
                   onClick={() => onPick(item)}
                   className={cn(
-                    "relative flex w-full gap-3 rounded-xl border p-4 text-left transition-all",
+                    "relative flex w-full gap-3 rounded-xl border p-4 text-left transition-[color,background-color,border-color,box-shadow]",
                     on
                       ? "border-ona-red bg-surface ring-4 ring-ona-red/10"
                       : "border-border-default bg-surface hover:border-ink-mute hover:shadow-card",
@@ -752,7 +752,7 @@ function DateTime({
                     aria-label={`${fmtShortDay(ss[0].start_at)}, ${closed ? "studio closed" : free === 0 ? "fully booked" : `${free} slots available`}`}
                     onClick={() => onDay(k)}
                     className={cn(
-                      "min-h-[var(--tap-min)] min-w-[92px] rounded-lg border px-3 py-2 text-center text-[13px] font-bold transition-all",
+                      "min-h-[var(--tap-min)] min-w-[92px] rounded-lg border px-3 py-2 text-center text-[13px] font-bold transition-colors",
                       "disabled:cursor-not-allowed disabled:border-border-soft disabled:bg-surface-sunk disabled:text-ink-mute",
                       on ? "border-ona-red bg-ona-red text-white" : "border-border-default bg-surface text-ink hover:border-ink-mute",
                     )}
@@ -780,7 +780,7 @@ function DateTime({
                         aria-pressed={on}
                         onClick={() => onStart(s)}
                         className={cn(
-                          "min-h-[var(--tap-min)] w-full rounded-lg border px-2 py-2 text-[14px] font-bold tabular-nums transition-all",
+                          "min-h-[var(--tap-min)] w-full rounded-lg border px-2 py-2 text-[14px] font-bold tabular-nums transition-colors",
                           "disabled:cursor-not-allowed disabled:border-border-soft disabled:bg-surface-sunk disabled:text-ink-mute",
                           on ? "border-ona-red bg-ona-red text-white" : "border-border-default bg-surface text-ink hover:border-ink-mute",
                         )}
@@ -907,7 +907,7 @@ function Summary({
     <aside aria-label="Session summary" className="lg:sticky lg:top-20" data-tour="booking-summary">
       <Card>
         <CardHeader>
-          <CardTitle className="text-[17px] font-black">{service?.name ?? "Your session"}</CardTitle>
+          <CardTitle className="text-[17px] font-bold">{service?.name ?? "Your session"}</CardTitle>
           <p className="text-[13.5px] text-ink-dim">
             {room?.name ?? "Choose a room"}
             {start ? ` · ${fmtDay(start.start_at)}` : ""}
@@ -925,7 +925,7 @@ function Summary({
           </dl>
           <p className="mt-4 flex items-baseline justify-between">
             <span className="text-[13.5px] font-bold text-ink-dim">Total</span>
-            <b className="text-[26px] font-black tabular-nums text-ink" data-testid="summary-total">{room && service ? total : "—"}</b>
+            <b className="text-[26px] font-bold tabular-nums text-ink" data-testid="summary-total">{room && service ? total : "—"}</b>
           </p>
           {room && service ? (
             <p className="flex items-baseline justify-between text-[13.5px]">
@@ -966,11 +966,11 @@ function Confirmed({ booking, onAnother }: { booking: Booking; onAnother: () => 
           <span aria-hidden="true" className="mx-auto mb-4 grid size-14 place-items-center rounded-pill bg-ok-bg text-ok">
             <CheckCircle2 className="size-8" />
           </span>
-          <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.16em] text-ok">Booking received</p>
+          <p className="mb-2 text-[13px] font-bold text-ok">Booking received</p>
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="mb-3 text-[clamp(24px,4vw,34px)] font-black leading-[1.1] tracking-tight text-ink outline-none"
+            className="mb-3 text-[clamp(24px,4vw,34px)] font-bold leading-[1.1] tracking-tight text-ink outline-none"
           >
             Your reference is <span className="font-mono" data-testid="booking-reference">{booking.reference}</span>
           </h1>

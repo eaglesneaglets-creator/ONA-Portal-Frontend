@@ -27,15 +27,15 @@ export function LegalPage({
       <SiteHeader />
       <main id="main-content" className="mx-auto w-full max-w-3xl px-4 pb-[clamp(72px,10vw,128px)] sm:px-6">
         <section className="py-12 sm:py-16">
-          <p className="mb-2 text-[12.5px] font-bold uppercase tracking-[0.14em] text-ona-red">{eyebrow}</p>
-          <h1 className="mb-3 text-[clamp(30px,5vw,44px)] font-black leading-tight tracking-tight text-ink">{title}</h1>
+          <p className="mb-2 text-[14px] font-bold text-ona-red">{eyebrow}</p>
+          <h1 className="mb-3 text-[clamp(30px,5vw,44px)] font-bold leading-tight tracking-tight text-ink">{title}</h1>
           <p className="text-[15px] text-ink-mute">Last updated {updated}</p>
         </section>
 
         <div className="space-y-8">
           {sections.map((s) => (
             <section key={s.title} aria-labelledby={slug(s.title)}>
-              <h2 id={slug(s.title)} className="mb-3 text-[20px] font-black tracking-tight text-ink">
+              <h2 id={slug(s.title)} className="mb-3 text-[20px] font-bold tracking-tight text-ink">
                 {s.title}
               </h2>
               {s.intro ? <p className="mb-2 text-[16px] leading-relaxed text-ink-dim">{s.intro}</p> : null}

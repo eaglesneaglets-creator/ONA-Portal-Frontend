@@ -82,7 +82,7 @@ export function SessionTracker({ booking: b }: { booking: Booking }) {
   return (
     <div className="mt-5 rounded-xl border border-border-soft bg-surface-alt p-4" data-testid="session-tracker">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-ona-gradient px-3 py-1 text-[12.5px] font-black text-white">{countdown(b.start_at, now)}</span>
+        <span className="rounded-full bg-ona-gradient px-3 py-1 text-[12.5px] font-bold text-white">{countdown(b.start_at, now)}</span>
         <Button type="button" variant="outline" size="sm" className="h-11 bg-surface md:h-8" onClick={addToCalendar}>
           <CalendarPlus aria-hidden="true" />
           Add to calendar

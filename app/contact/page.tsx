@@ -60,8 +60,8 @@ export default async function ContactPage() {
       <SiteHeader />
       <main id="main-content" className="mx-auto w-full max-w-3xl px-4 pb-[clamp(72px,10vw,128px)] sm:px-6">
         <section className="py-12 sm:py-16">
-          <p className="mb-2 text-[12.5px] font-bold uppercase tracking-[0.14em] text-ona-red">Contact</p>
-          <h1 className="mb-3 text-[clamp(30px,5vw,44px)] font-black leading-tight tracking-tight text-ink">
+          <p className="mb-2 text-[14px] font-bold text-ona-red">Contact</p>
+          <h1 className="mb-3 text-[clamp(30px,5vw,44px)] font-bold leading-tight tracking-tight text-ink">
             Talk to ONA Records
           </h1>
           <p className="max-w-[60ch] text-[16px] leading-relaxed text-ink-dim">
@@ -74,7 +74,7 @@ export default async function ContactPage() {
           <ul className="grid gap-3 sm:grid-cols-2">
             {list.map((w) => (
               <li key={w.key} className="flex flex-col gap-3 rounded-xl border border-border-default bg-surface p-5">
-                <span className="flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-[0.12em] text-ink-mute">
+                <span className="flex items-center gap-2 text-[14px] font-bold text-ink-dim">
                   <w.icon aria-hidden="true" className="size-4 text-ona-red" />
                   {w.label}
                 </span>

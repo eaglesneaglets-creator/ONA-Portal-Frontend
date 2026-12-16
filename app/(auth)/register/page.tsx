@@ -80,7 +80,7 @@ function RegisterForm() {
         <FormError message={formError} />
 
         <fieldset className="mb-4">
-          <legend className="mb-[7px] text-[10.5px] font-bold uppercase tracking-[0.06em] text-ink-mute">
+          <legend className="mb-[7px] text-[13px] font-bold text-ink-mute">
             What brings you here?
           </legend>
           {/* items-stretch so both cards match height even if one wraps —

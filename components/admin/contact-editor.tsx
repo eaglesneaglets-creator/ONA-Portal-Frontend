@@ -78,7 +78,7 @@ export function ContactEditor() {
     <Card>
       <form ref={formRef} onSubmit={save} noValidate>
         <CardHeader className="max-sm:grid-cols-1!">
-          <CardTitle className="text-[18px] font-black">Contact details</CardTitle>
+          <CardTitle className="text-[18px] font-bold">Contact details</CardTitle>
           <CardDescription>
             Shown on the Contact page and used by the privacy policy; the social profiles appear in the
             site&apos;s footer. Leave a field blank to hide it.
@@ -117,7 +117,7 @@ export function ContactEditor() {
                 placeholder="https://maps.app.goo.gl/…" value={form.directions_url}
                 onChange={(v) => edit("directions_url", v)} error={err("directions_url")} />
               <fieldset className="grid gap-4 border-t border-border-soft pt-4">
-                <legend className="mb-1 text-[15px] font-black text-ink">Social profiles</legend>
+                <legend className="mb-1 text-[15px] font-bold text-ink">Social profiles</legend>
                 <p className="-mt-2 text-[13.5px] text-ink-dim">
                   ONA&apos;s own pages. They appear under &ldquo;Follow ONA&rdquo; in the footer and tell Google these
                   profiles are the same business. Paste the full link from the profile page.

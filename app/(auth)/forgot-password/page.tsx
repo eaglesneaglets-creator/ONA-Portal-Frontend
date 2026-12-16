@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
   if (sentTo) {
     return (
       <div role="status">
-        <h1 className="mb-[5px] text-[26px] font-black tracking-tight text-ink">Check your email</h1>
+        <h1 className="mb-[5px] text-[26px] font-bold tracking-tight text-ink">Check your email</h1>
         <p className="mb-6 text-[14px] leading-relaxed text-ink-dim">
           If <b className="text-ink">{sentTo}</b> has an ONA account, a link to choose a new password is on
           its way. It works once and expires in a few days.
@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <>
-      <h1 className="mb-[5px] text-[26px] font-black tracking-tight text-ink">Forgot your password?</h1>
+      <h1 className="mb-[5px] text-[26px] font-bold tracking-tight text-ink">Forgot your password?</h1>
       <p className="mb-6 text-[13.5px] text-ink-dim">
         Enter the email you use with ONA and we will send you a link to choose a new one.
       </p>

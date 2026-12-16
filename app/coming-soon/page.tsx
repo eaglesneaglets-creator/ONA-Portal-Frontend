@@ -27,11 +27,11 @@ export default function ComingSoon() {
     <main id="main-content" className="flex min-h-screen flex-col items-center justify-center px-6 py-16 text-center">
       <WaitingMark />
 
-      <p className="mb-3 text-[10.5px] font-bold uppercase tracking-[0.16em] text-ink-mute">
+      <p className="mb-3 text-[13px] font-bold text-ink-mute">
         Professional accounts
       </p>
 
-      <h1 className="mb-4 max-w-[18ch] text-[clamp(28px,5vw,44px)] font-black leading-[1.08] tracking-tight text-ink">
+      <h1 className="mb-4 max-w-[18ch] text-[clamp(28px,5vw,44px)] font-bold leading-[1.08] tracking-tight text-ink">
         Your account is ready. The marketplace isn&rsquo;t open yet.
       </h1>
 

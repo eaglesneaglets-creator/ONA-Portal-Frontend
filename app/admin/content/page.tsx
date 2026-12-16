@@ -65,7 +65,7 @@ export default function AdminContentPage() {
       <div className="mb-8">
         <ContactEditor />
       </div>
-      <h2 className="mb-3 text-[18px] font-black tracking-tight text-ink">Questions (FAQ)</h2>
+      <h2 className="mb-3 text-[18px] font-bold tracking-tight text-ink">Questions (FAQ)</h2>
 
       {faqs === null ? (
         <ErrorState message="Questions could not be loaded." onRetry={refresh} />
@@ -96,7 +96,7 @@ export default function AdminContentPage() {
         {editing !== null ? (
           <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
             <DialogHeader>
-              <DialogTitle className="text-[18px] font-black">{editing === "new" ? "Add a question" : "Edit question"}</DialogTitle>
+              <DialogTitle className="text-[18px] font-bold">{editing === "new" ? "Add a question" : "Edit question"}</DialogTitle>
               <DialogDescription>Write it the way a customer would ask it. Answer only what ONA has decided.</DialogDescription>
             </DialogHeader>
             <FaqForm

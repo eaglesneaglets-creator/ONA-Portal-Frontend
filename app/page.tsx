@@ -22,7 +22,9 @@ import { BOOK_HREF, SiteHeader } from "@/components/public/site-header";
 import { Button } from "@/components/ui/button";
 import { fetchContact, fetchFaqs, fetchSite } from "@/lib/api/content";
 import { MEDIA_UNOPTIMIZED, mediaSrc } from "@/lib/media";
-import { fetchCatalogue, type Room } from "@/lib/api/studio";
+import { fetchCatalogue, type Room, type Service } from "@/lib/api/studio";
+import { previewGhs } from "@/lib/api/bookings";
+import { shortGhs } from "@/lib/money";
 import { fetchRules, type PublicRules } from "@/lib/api/business";
 import { publicPage } from "@/lib/site";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -91,7 +93,7 @@ const steps = (r: PublicRules) => [
 const roomHref = (r: Room) => `/register?next=${encodeURIComponent(`/customer/book?room=${r.id}`)}`;
 
 export default async function Home() {
-  const [{ rooms, services, unavailable }, faqs, rules, contact, site] = await Promise.all([
+  const [{ rooms, engineers, services, unavailable }, faqs, rules, contact, site] = await Promise.all([
     fetchCatalogue(),
     fetchFaqs(),
     fetchRules(),
@@ -142,11 +144,11 @@ export default async function Home() {
 
           <div className={`${WRAP} flex min-h-[min(88svh,760px)] flex-col justify-center pb-10 pt-16 sm:pt-24 lg:pt-28`}>
             <div className="max-w-[620px]">
-              <p className="ona-rise mb-6 inline-flex items-center gap-2 rounded-pill bg-white/10 px-3 py-1.5 text-[12.5px] font-bold tracking-wide text-white ring-1 ring-white/25 backdrop-blur-sm">
-                <span aria-hidden="true" className="size-1.5 rounded-pill bg-ona-red ring-2 ring-white/40" />
+              <p className="ona-rise mb-6 inline-flex items-center gap-2 text-[14px] font-bold text-white/85">
+                <RecDot />
                 {hero?.eyebrow || HERO_DEFAULT.eyebrow}
               </p>
-              <h1 className="ona-rise mb-6 text-[clamp(40px,6.4vw,72px)] font-black leading-[1.0] tracking-[-0.025em] [animation-delay:70ms]">
+              <h1 className="ona-rise mb-6 text-[clamp(40px,6.4vw,72px)] font-bold leading-[1.0] tracking-[-0.025em] [animation-delay:70ms]">
                 {heroTitle.map((line, i) => (
                   <span key={i} className="block">
                     {line}
@@ -198,25 +200,18 @@ export default async function Home() {
             />
             <div className="ona-reveal grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto]">
               {/* Lead tile */}
-              <article className="bg-ona-gradient relative overflow-hidden rounded-xl p-6 text-white sm:p-8 md:col-span-2 lg:row-span-2">
-                <ShieldCheck aria-hidden="true" className="mb-5 size-9 text-white/90" />
-                <h3 className="mb-3 max-w-[18ch] text-[clamp(24px,3vw,32px)] font-black leading-tight tracking-tight">
-                  Your money is held, not forwarded
-                </h3>
-                <p className="mb-8 max-w-[44ch] text-[16px] leading-relaxed text-white/85">
-                  Every payment goes to ONA first and stays there until your session happens.
-                  Nobody is paid directly, so nobody can disappear with it.
-                </p>
-                <ol aria-label="Where your money goes" className="grid gap-2 sm:grid-cols-4">
-                  {["You pay ONA", "ONA holds it", "You record", "ONA settles"].map((s, i) => (
-                    <li key={s} className="flex items-center gap-2 rounded-lg bg-white/12 px-3 py-2.5 text-[13.5px] font-bold ring-1 ring-white/20">
-                      <span className="grid size-6 flex-none place-items-center rounded-pill bg-white text-[12px] font-black text-ona-red">
-                        {i + 1}
-                      </span>
-                      {s}
-                    </li>
-                  ))}
-                </ol>
+              <article className="bg-ona-gradient relative grid gap-8 overflow-hidden rounded-xl p-6 text-white sm:p-8 md:col-span-2 lg:row-span-2 lg:grid-cols-[1fr_320px] lg:items-center">
+                <div>
+                  <ShieldCheck aria-hidden="true" className="mb-5 size-9 text-white/90" />
+                  <h3 className="mb-3 max-w-[18ch] text-[clamp(24px,3vw,32px)] font-bold leading-tight tracking-tight">
+                    Your money is held, not forwarded
+                  </h3>
+                  <p className="max-w-[44ch] text-[16px] leading-relaxed text-white/85">
+                    Every payment goes to ONA first and stays there until your session happens.
+                    Nobody is paid directly, so nobody can disappear with it.
+                  </p>
+                </div>
+                <SessionTicket room={rooms[0]?.name} engineer={engineers[0]?.name} service={services.find((s) => s.price_unit === "hour")} />
               </article>
 
               <Tile icon={CalendarCheck2} title="A free slot is really free">
@@ -260,11 +255,11 @@ export default async function Home() {
                       className="absolute bottom-1 left-5 top-11 w-px -translate-x-1/2 bg-border-default lg:bottom-auto lg:left-13 lg:top-5 lg:h-px lg:w-[calc(100%-2.5rem)] lg:translate-x-0"
                     />
                   ) : null}
-                  <span className="relative grid size-10 flex-none place-items-center rounded-pill bg-ona-red text-[15px] font-black text-white">
+                  <span className="relative grid size-10 flex-none place-items-center rounded-pill bg-ona-red text-[15px] font-bold text-white">
                     {i + 1}
                   </span>
                   <div className="lg:mt-5 lg:pr-4">
-                    <h3 className="mb-1.5 text-[17px] font-black tracking-tight text-ink">{s.title}</h3>
+                    <h3 className="mb-1.5 text-[17px] font-bold text-ink">{s.title}</h3>
                     <p className="text-[14.5px] leading-relaxed text-ink-dim">{s.body}</p>
                   </div>
                 </li>
@@ -294,12 +289,12 @@ export default async function Home() {
                 .
               </p>
             ) : (
-              <ul className="ona-reveal grid gap-4 md:grid-cols-3">
+              <ul className={`ona-reveal grid gap-4 ${featured.length === 1 ? "max-w-3xl" : featured.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
                 {featured.map((r) => (
                   <li key={r.id} className="flex flex-col rounded-xl border border-border-default bg-surface p-6 shadow-card">
-                    <h3 className="mb-2 text-[19px] font-black tracking-tight text-ink">{r.name}</h3>
+                    <h3 className="mb-2 text-[19px] font-bold text-ink">{r.name}</h3>
                     {r.description ? (
-                      <p className="mb-4 line-clamp-3 text-[14.5px] leading-relaxed text-ink-dim">{r.description}</p>
+                      <p className={`mb-4 text-[14.5px] leading-relaxed text-ink-dim ${featured.length > 1 ? "line-clamp-3" : ""}`}>{r.description}</p>
                     ) : null}
                     <p className="mb-6 flex items-center gap-2 text-[13.5px] text-ink-mute">
                       <Users aria-hidden="true" className="size-4" />
@@ -309,13 +304,13 @@ export default async function Home() {
                       <p>
                         {r.hourly_rate_pesewas ? (
                           <>
-                            <span className="block text-[22px] font-black leading-none text-ink">{r.hourly_rate_display}</span>
+                            <span className="block text-[22px] font-bold leading-none tabular-nums text-ink">{shortGhs(r.hourly_rate_display)}</span>
                             <span className="text-[13px] text-ink-mute">room hire per hour</span>
                           </>
                         ) : cheapest ? (
                           <>
                             <span className="block text-[13px] text-ink-mute">From</span>
-                            <span className="block text-[22px] font-black leading-none text-ink">{cheapest.base_price_display}</span>
+                            <span className="block text-[22px] font-bold leading-none tabular-nums text-ink">{shortGhs(cheapest.base_price_display)}</span>
                             <span className="text-[13px] text-ink-mute">{cheapest.unit_label}</span>
                           </>
                         ) : null}
@@ -366,7 +361,7 @@ export default async function Home() {
           <div className={WRAP}>
             <div className="ona-reveal bg-ona-gradient relative overflow-hidden rounded-xl px-6 py-12 text-center text-white sm:px-10 sm:py-16">
               <Image src="/ona-icon.png" alt="" width={56} height={56} className="mx-auto mb-5 rounded-pill bg-white p-1.5 ring-4 ring-white/20" />
-              <h2 className="mb-3 text-[clamp(26px,4vw,40px)] font-black tracking-tight">Ready to make something real?</h2>
+              <h2 className="mb-3 text-[clamp(26px,4vw,40px)] font-bold tracking-tight">Ready to make something real?</h2>
               <p className="mx-auto mb-8 max-w-[44ch] text-[16px] leading-relaxed text-white/85">
                 Pick a room for this week. It takes about two minutes.
               </p>
@@ -406,12 +401,61 @@ function SectionHead({
 }) {
   return (
     <div className={inline ? "max-w-[40ch]" : "mb-10 max-w-[56ch]"}>
-      <p className="mb-2 text-[12.5px] font-bold uppercase tracking-[0.14em] text-ona-red">{eyebrow}</p>
-      <h2 id={id} className="text-[clamp(26px,3.6vw,38px)] font-black leading-tight tracking-tight text-ink">
+      <p className="mb-2 text-[14px] font-bold text-ona-red">{eyebrow}</p>
+      <h2 id={id} className="text-[clamp(26px,3.6vw,38px)] font-bold leading-tight tracking-tight text-ink">
         {title}
       </h2>
       {body ? <p className="mt-3 text-[16px] leading-relaxed text-ink-dim">{body}</p> : null}
     </div>
+  );
+}
+
+/** The red recording light — ONA's one signature mark, used only for what is live or held. */
+function RecDot() {
+  return <span aria-hidden="true" className="size-2 flex-none rounded-pill bg-ona-red ring-2 ring-ona-red/25" />;
+}
+
+const MONEY_STEPS = ["You pay ONA", "ONA holds it", "You record", "ONA settles"];
+
+/**
+ * The escrow promise as the thing a customer actually gets: a booking with
+ * its money marked as held. Built from the live catalogue; it is labelled an
+ * example so nobody reads it as a real booking.
+ */
+function SessionTicket({ room, engineer, service }: { room?: string; engineer?: string; service?: Service }) {
+  const hours = 2;
+  return (
+    <figure className="rounded-lg bg-surface p-5 text-ink shadow-pop">
+      <figcaption className="mb-3 font-mono text-[12px] text-ink-mute">Example booking</figcaption>
+      <p className="text-[19px] font-bold leading-tight">{room ?? "Your room"}</p>
+      <p className="mt-1 text-[14px] text-ink-dim">Saturday · 2:00 – 4:00 pm</p>
+      {service || engineer ? (
+        <p className="mt-1 text-[14px] text-ink-dim">
+          {[service && `${service.name} · ${hours} hours`, engineer].filter(Boolean).join(" · ")}
+        </p>
+      ) : null}
+      <div className="my-4 border-t border-dashed border-border-default" />
+      <div className="flex items-end justify-between gap-3">
+        {service ? (
+          <p>
+            <span className="block text-[13px] text-ink-mute">Total</span>
+            <span className="text-[22px] font-bold leading-none tabular-nums">{shortGhs(previewGhs(service.base_price_pesewas * hours))}</span>
+          </p>
+        ) : <span />}
+        <p className="inline-flex items-center gap-2 text-[14px] font-bold text-ona-red">
+          <RecDot />
+          Held by ONA
+        </p>
+      </div>
+      <ol aria-label="Where your money goes" className="mt-4 grid grid-cols-4 gap-1">
+        {MONEY_STEPS.map((s, i) => (
+          <li key={s} aria-current={i === 1 ? "step" : undefined} className="text-[12px] leading-tight text-ink-mute">
+            <span aria-hidden="true" className={`mb-2 block h-1 rounded-pill ${i < 2 ? "bg-ona-red" : "bg-surface-sunk"}`} />
+            <span className={i === 1 ? "font-bold text-ink" : ""}>{s}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }
 
@@ -421,7 +465,7 @@ function Tile({ icon: Icon, title, children }: { icon: typeof ShieldCheck; title
       <span aria-hidden="true" className="mb-4 grid size-10 place-items-center rounded-lg bg-surface-alt text-ona-blue">
         <Icon className="size-5" />
       </span>
-      <h3 className="mb-1.5 text-[17px] font-black tracking-tight text-ink">{title}</h3>
+      <h3 className="mb-1.5 text-[17px] font-bold text-ink">{title}</h3>
       <p className="text-[14.5px] leading-relaxed text-ink-dim">{children}</p>
     </article>
   );

@@ -109,8 +109,8 @@ function Welcome() {
           <span className="text-[15px] font-black tracking-tight">ONA Records</span>
         </div>
         <div className="mt-6 max-w-md sm:mt-10 lg:mt-24">
-          <p className="text-[12.5px] font-bold uppercase tracking-[0.18em] text-white/75">Welcome{firstName ? `, ${firstName}` : ""}</p>
-          <h1 className="mt-3 text-[clamp(26px,4.4vw,52px)] font-black leading-[1.02] tracking-tight text-balance">
+          <p className="text-[12.5px] font-bold text-white/75">Welcome{firstName ? `, ${firstName}` : ""}</p>
+          <h1 className="mt-3 text-[clamp(26px,4.4vw,52px)] font-bold leading-[1.02] tracking-tight text-balance">
             Let&rsquo;s get your first session on the calendar.
           </h1>
           {/* On a phone the question matters more than the pitch: keep it above the fold. */}
@@ -128,7 +128,7 @@ function Welcome() {
             />
           ))}
         </div>
-        <p className="relative mt-10 hidden text-[13px] italic text-white/70 lg:absolute lg:bottom-8 lg:left-10 lg:block">
+        <p className="relative mt-10 hidden text-[13px] text-white/70 lg:absolute lg:bottom-8 lg:left-10 lg:block">
           Onyame Nsa Ano — the handiwork of God
         </p>
       </aside>
@@ -152,7 +152,7 @@ function Welcome() {
         <section key={step} className="ona-rise mt-6 flex-1 sm:mt-10" aria-live="polite">
           {step === 0 ? (
             <>
-              <h2 className="text-[clamp(24px,3vw,34px)] font-black tracking-tight text-ink">What brings you to ONA?</h2>
+              <h2 className="text-[clamp(24px,3vw,34px)] font-bold tracking-tight text-ink">What brings you to ONA?</h2>
               <p className="mt-1 text-[15.5px] text-ink-dim">Pick the closest. We will show you the right services first.</p>
               <div role="radiogroup" aria-label="What brings you to ONA" className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {INTENTS.map(({ key, label, hint, icon: Icon }) => {
@@ -166,8 +166,8 @@ function Welcome() {
                       data-testid={`intent-${key}`}
                       onClick={() => setIntent(key)}
                       className={cn(
-                        "group flex min-h-[88px] items-center gap-4 rounded-2xl border-2 bg-surface p-4 text-left transition-all outline-hidden focus-visible:ring-2 focus-visible:ring-ona-blue",
-                        on ? "border-ona-red shadow-[0_8px_24px_-12px_rgba(201,0,7,0.45)]" : "border-border-default hover:-translate-y-0.5 hover:border-ink-mute/50",
+                        "group flex min-h-[88px] items-center gap-4 rounded-2xl border-2 bg-surface p-4 text-left transition-[border-color,box-shadow] outline-hidden focus-visible:ring-2 focus-visible:ring-ona-blue",
+                        on ? "border-ona-red shadow-card" : "border-border-default hover:border-ink-mute/50",
                       )}
                     >
                       <span className={cn("grid size-12 flex-none place-items-center rounded-xl transition-colors", on ? "bg-ona-gradient text-white" : "bg-surface-sunk text-ona-blue")}>
@@ -184,7 +184,7 @@ function Welcome() {
             </>
           ) : step === 1 ? (
             <>
-              <h2 className="text-[clamp(24px,3vw,34px)] font-black tracking-tight text-ink">How a session works</h2>
+              <h2 className="text-[clamp(24px,3vw,34px)] font-bold tracking-tight text-ink">How a session works</h2>
               <p className="mt-1 text-[15.5px] text-ink-dim">Four moments, from booking to the studio.</p>
               <ol className="relative mt-8 grid gap-6 border-l-2 border-dashed border-border-default pl-8">
                 {how(rules).map(({ icon: Icon, title, body }, i) => (
@@ -200,16 +200,16 @@ function Welcome() {
             </>
           ) : (
             <>
-              <h2 className="text-[clamp(24px,3vw,34px)] font-black tracking-tight text-ink">
+              <h2 className="text-[clamp(24px,3vw,34px)] font-bold tracking-tight text-ink">
                 {intent && intent !== "browse" ? "Picked for you" : "Popular at ONA"}
               </h2>
               <p className="mt-1 text-[15.5px] text-ink-dim">Engineer included. Book one now, or look around first.</p>
               <ul className="mt-6 grid gap-3 xl:grid-cols-3" data-testid="welcome-picks">
                 {picks.map((s) => (
                   <li key={s.id} className="flex flex-col rounded-2xl border border-border-default bg-surface p-5 shadow-card">
-                    {s.category ? <span className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-ona-red">{s.category}</span> : null}
+                    {s.category ? <span className="text-[13px] font-bold text-ona-red">{s.category}</span> : null}
                     <b className="mt-1 text-[17px] text-ink">{s.name}</b>
-                    <span className="mt-1 text-[15px] font-black text-ink">
+                    <span className="mt-1 text-[15px] font-bold text-ink">
                       {s.base_price_display} <span className="font-normal text-ink-mute">{s.unit_label}</span>
                     </span>
                     <span className="mt-2 line-clamp-3 flex-1 text-[13.5px] text-ink-dim">{s.description}</span>

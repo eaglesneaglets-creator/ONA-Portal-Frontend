@@ -52,7 +52,7 @@ function Verify() {
           <p role="status" className="text-[15px] text-ink-dim">Confirming your email…</p>
         ) : state === "done" ? (
           <div role="status">
-            <h1 className="mb-2 text-[24px] font-black tracking-tight text-ink">Email confirmed</h1>
+            <h1 className="mb-2 text-[24px] font-bold tracking-tight text-ink">Email confirmed</h1>
             <p className="mb-6 text-[15px] text-ink-dim">Thank you. You can book studio time now.</p>
             <Button asChild className="h-11 px-6 font-bold">
               <Link href={status === "authenticated" ? "/customer/book" : "/login?next=%2Fcustomer%2Fbook"}>Book a session</Link>
@@ -60,7 +60,7 @@ function Verify() {
           </div>
         ) : (
           <div role="alert">
-            <h1 className="mb-2 text-[24px] font-black tracking-tight text-ink">That link did not work</h1>
+            <h1 className="mb-2 text-[24px] font-bold tracking-tight text-ink">That link did not work</h1>
             <p className="mb-6 text-[15px] text-ink-dim">
               {message} Sign in and ask for a new link from the booking page.
             </p>

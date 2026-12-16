@@ -104,7 +104,7 @@ function Review({ v, onChanged }: { v: ReviewDetail; onChanged: () => void }) {
         </Link>
       </Button>
       <header className="mb-6 flex flex-wrap items-center gap-3">
-        <h1 className="text-[clamp(24px,3.4vw,30px)] font-black leading-tight tracking-tight text-ink">
+        <h1 className="text-[clamp(24px,3.4vw,30px)] font-bold leading-tight tracking-tight text-ink">
           {v.full_name || "Unnamed check"}
         </h1>
         <KycStatusBadge status={v.status} />
@@ -145,7 +145,7 @@ function Scans({ v }: { v: ReviewDetail }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-[16px] font-black">Documents</CardTitle>
+        <CardTitle className="text-[16px] font-bold">Documents</CardTitle>
         <CardDescription>Each opening is recorded in the check&apos;s history.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3 sm:grid-cols-3">
@@ -247,7 +247,7 @@ function Scan({
       >
         {/* contain, not cover: a reviewer must see the document's edges. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- a blob: URL of bytes relayed by the API */}
-        <img src={file.url} alt="" className="size-full object-contain transition-transform group-hover:scale-[1.02]" />
+        <img src={file.url} alt="" className="size-full object-contain" />
         <span className="absolute right-2 bottom-2 grid size-7 place-items-center rounded-md bg-black/60 text-white">
           <Eye aria-hidden="true" className="size-4" />
         </span>
@@ -281,7 +281,7 @@ function Details({ v }: { v: ReviewDetail }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-[16px] font-black">What they entered</CardTitle>
+        <CardTitle className="text-[16px] font-bold">What they entered</CardTitle>
       </CardHeader>
       <CardContent>
         <dl className="divide-y divide-border-soft">
@@ -307,7 +307,7 @@ function Account({ v }: { v: ReviewDetail }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-[16px] font-black">
+        <CardTitle className="flex items-center gap-2 text-[16px] font-bold">
           <UserRound aria-hidden="true" className="size-4 text-ink-mute" /> ONA account
         </CardTitle>
       </CardHeader>
@@ -405,7 +405,7 @@ function DecisionPanel({ v, onChanged }: { v: ReviewDetail; onChanged: () => voi
   return (
     <Card className="border-ona-blue/30">
       <CardHeader>
-        <CardTitle className="text-[16px] font-black">Decision</CardTitle>
+        <CardTitle className="text-[16px] font-bold">Decision</CardTitle>
         <CardDescription>
           {v.status === "submitted"
             ? "Claim it so colleagues can see someone is on it, or decide straight away."
@@ -490,7 +490,7 @@ function Outcome({ v }: { v: ReviewDetail }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-[16px] font-black">{STATUS_LABEL[v.status]}</CardTitle>
+        <CardTitle className="text-[16px] font-bold">{STATUS_LABEL[v.status]}</CardTitle>
         <CardDescription>
           {v.status === "changes_requested"
             ? "Waiting for the person to make the change and send it again."
@@ -539,7 +539,7 @@ function History({ events }: { events: ReviewEvent[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-[16px] font-black">History</CardTitle>
+        <CardTitle className="text-[16px] font-bold">History</CardTitle>
         {views.length ? (
           <CardAction>
             <Button variant="link" size="sm" className="h-auto p-0" onClick={() => setShowViews((s) => !s)}>

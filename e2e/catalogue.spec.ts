@@ -47,6 +47,6 @@ test("lists services with a GHS price and what it buys", async ({ page }) => {
   test.skip(!backendUp, `Backend not reachable at ${API}`);
   await page.goto("/studio");
   const services = page.getByRole("region", { name: "Services" });
-  await expect(services.getByText(/GHS \d{1,3}(,\d{3})*\.\d{2}/).first()).toBeVisible();
+  await expect(services.getByText(/GHS \d{1,3}(,\d{3})*(\.\d{2})?/).first()).toBeVisible();
   await expect(services.getByText(/^per (hour|song|track|8-hour day)$/).first()).toBeVisible();
 });

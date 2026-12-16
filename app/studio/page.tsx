@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { DoorOpen, Headphones, Music, TriangleAlert } from "lucide-react";
+import { DoorOpen, Headphones, TriangleAlert } from "lucide-react";
 
 import { SiteFooter } from "@/components/public/site-footer";
 import { SiteHeader } from "@/components/public/site-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { shortGhs } from "@/lib/money";
 import {
   fetchCatalogue,
   type Engineer,
@@ -55,8 +55,8 @@ export default async function StudioCataloguePage() {
       <SiteHeader />
       <section className="bg-ona-wash border-b border-border-soft">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <p className="mb-2 text-[12.5px] font-bold uppercase tracking-[0.14em] text-ona-red">Studio</p>
-          <h1 className="mb-4 max-w-[20ch] text-[clamp(30px,5vw,46px)] font-black leading-[1.06] tracking-tight text-ink">
+          <p className="mb-2 text-[14px] font-bold text-ona-red">Studio</p>
+          <h1 className="mb-4 max-w-[20ch] text-[clamp(30px,5vw,46px)] font-bold leading-[1.06] tracking-tight text-ink">
             Clear prices, before you commit
           </h1>
           <p className="max-w-[56ch] text-[17px] leading-relaxed text-ink-dim">
@@ -131,7 +131,7 @@ function Section<T>({
   return (
     <section className="border-t border-border-soft py-10 first-of-type:border-t-0 sm:py-14" aria-labelledby={slug(title)}>
       <div className="mb-7 max-w-[56ch]">
-        <h2 id={slug(title)} className="mb-2 text-[clamp(22px,3vw,30px)] font-black tracking-tight text-ink">
+        <h2 id={slug(title)} className="mb-2 text-[clamp(22px,3vw,30px)] font-bold tracking-tight text-ink">
           {title}
         </h2>
         <p className="text-[15px] leading-relaxed text-ink-dim">{lede}</p>
@@ -141,7 +141,7 @@ function Section<T>({
           {empty}
         </p>
       ) : (
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{items.map(render)}</ul>
+        <ul className={`grid gap-4 ${gridFor(items.length)}`}>{items.map(render)}</ul>
       )}
     </section>
   );
@@ -151,10 +151,10 @@ function RoomCard({ room }: { room: Room }) {
   return (
     <li className="flex flex-col rounded-xl border border-border-default bg-surface p-6 shadow-card">
       <CardIcon icon={DoorOpen} />
-      <h3 className="mb-2 text-[19px] font-black tracking-tight text-ink">{room.name}</h3>
+      <h3 className="mb-2 text-[19px] font-bold text-ink">{room.name}</h3>
       <p className="mb-4 text-[14px] font-bold text-ink-mute">
         {room.hourly_rate_pesewas
-          ? `Room hire ${room.hourly_rate_display} per hour, plus the service`
+          ? `Room hire ${shortGhs(room.hourly_rate_display)} per hour, plus the service`
           : "Priced by service — see the list above"}
       </p>
       {room.description ? (
@@ -184,10 +184,9 @@ function RoomCard({ room }: { room: Room }) {
 function ServiceCard({ service }: { service: Service }) {
   return (
     <li className="flex flex-col rounded-xl border border-border-default bg-surface p-6">
-      <CardIcon icon={Music} />
-      <h3 className="mb-2 text-[19px] font-black tracking-tight text-ink">{service.name}</h3>
+      <h3 className="mb-2 text-[19px] font-bold text-ink">{service.name}</h3>
       <p className="mb-4 flex items-baseline gap-1.5">
-        <span className="text-[26px] font-black leading-none text-ink">{service.base_price_display}</span>
+        <span className="text-[26px] font-bold leading-none tabular-nums text-ink">{shortGhs(service.base_price_display)}</span>
         <span className="text-[13px] font-bold text-ink-mute">{service.unit_label}</span>
       </p>
       {service.description ? (
@@ -201,17 +200,12 @@ function EngineerCard({ engineer }: { engineer: Engineer }) {
   return (
     <li className="rounded-xl border border-border-default bg-surface p-6">
       <CardIcon icon={Headphones} />
-      <h3 className="mb-2 text-[19px] font-black tracking-tight text-ink">{engineer.name}</h3>
+      <h3 className="mb-2 text-[19px] font-bold text-ink">{engineer.name}</h3>
       {engineer.specialties.length > 0 ? (
-        <ul className="mb-3 flex flex-wrap gap-1.5" aria-label="Specialties">
-          {engineer.specialties.map((s) => (
-            <li key={s}>
-              <Badge variant="secondary" className="font-bold">
-                {s}
-              </Badge>
-            </li>
-          ))}
-        </ul>
+        <p className="mb-3 text-[14px] font-bold text-ink-mute">
+          <span className="sr-only">Specialties: </span>
+          {engineer.specialties.join(" · ")}
+        </p>
       ) : null}
       {engineer.bio ? (
         <p className="text-[14.5px] leading-relaxed text-ink-dim">{engineer.bio}</p>
@@ -247,7 +241,7 @@ function slug(s: string): string {
 function PackageCard({ pkg }: { pkg: Package }) {
   return (
     <li className="flex flex-col rounded-xl border border-border-default bg-surface p-6">
-      <h3 className="mb-1 text-[18px] font-black tracking-tight text-ink">{pkg.name}</h3>
+      <h3 className="mb-1 text-[18px] font-bold text-ink">{pkg.name}</h3>
       <p className="mb-3 text-[13.5px] text-ink-mute">
         {pkg.hours} {pkg.hours === 1 ? "hour" : "hours"}
         {pkg.room_name ? ` · ${pkg.room_name}` : ""}
@@ -263,9 +257,16 @@ function PackageCard({ pkg }: { pkg: Package }) {
           ))}
         </ul>
       ) : null}
-      <p className="mt-auto border-t border-border-soft pt-4 text-[22px] font-black text-ink">{pkg.price_display}</p>
+      <p className="mt-auto border-t border-border-soft pt-4 text-[22px] font-bold tabular-nums text-ink">{shortGhs(pkg.price_display)}</p>
     </li>
   );
+}
+
+/** Columns that fit the count, so one room or engineer is not a third-width card beside two empty slots. */
+function gridFor(n: number): string {
+  if (n === 1) return "max-w-3xl";
+  if (n === 2 || n === 4) return "md:grid-cols-2";
+  return "md:grid-cols-2 lg:grid-cols-3";
 }
 
 /** Services in ONA's own groups, in catalogue order. Ungrouped ones last, as "Services". */

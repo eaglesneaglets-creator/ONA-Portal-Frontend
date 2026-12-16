@@ -21,7 +21,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiError } from "@/lib/api/errors";
 import { fetchJourney, resendVerification, savePhone, setJourneyHidden, type Journey, type JourneyStep } from "@/lib/api/journey";
-import { useAuthStore } from "@/lib/auth/store";
 
 /**
  * "Get started" — the customer journey from signing up to their first
@@ -48,7 +47,6 @@ const ILLUSTRATION: Partial<Record<JourneyStep["key"], React.ReactNode>> = {
 export function CustomerJourney({ onLoaded }: { onLoaded?: (j: Journey | null) => void }) {
   const [journey, setJourney] = useState<Journey | null | undefined>(undefined);
   const [celebrate, setCelebrate] = useState(false);
-  const firstName = useAuthStore((s) => s.user?.first_name);
   const wasComplete = useRef<boolean | null>(null);
 
   function take(j: Journey | null) {
@@ -116,7 +114,7 @@ export function CustomerJourney({ onLoaded }: { onLoaded?: (j: Journey | null) =
       <SetupGuide
         testId="customer-journey"
         eyebrow={journey.complete ? "All set" : "Get started"}
-        title={journey.complete ? `You're all set${firstName ? `, ${firstName}` : ""}` : `Welcome to ONA${firstName ? `, ${firstName}` : ""}`}
+        title={journey.complete ? "Ready for your next session" : "Your path to a first session"}
         subtitle={
           journey.complete
             ? "You booked, paid and had your first session. Book again whenever you are ready."

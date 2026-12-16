@@ -64,7 +64,7 @@ function Who({ c }: { c: StaffCustomer }) {
       <p className="flex min-w-0 items-center gap-2 font-bold text-ink">
         <span className="truncate">{c.name}</span>
         {c.is_new ? (
-          <span className="flex-none rounded-full bg-ona-gradient px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-white">New</span>
+          <span className="flex-none rounded-sm bg-ona-red/10 px-1.5 py-0.5 text-[12px] font-bold text-ona-red">New</span>
         ) : null}
       </p>
       {c.intent_display ? <p className="text-[12.5px] text-ink-dim">Came for: {c.intent_display}</p> : null}

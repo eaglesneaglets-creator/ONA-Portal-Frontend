@@ -223,7 +223,7 @@ export default function AdminCataloguePage() {
         {editing !== null ? (
           <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg [&>*]:min-w-0">
             <DialogHeader>
-              <DialogTitle className="text-[18px] font-black">
+              <DialogTitle className="text-[18px] font-bold">
                 {editing === "new" ? `Add a ${def.singular}` : `Edit ${editing.name}`}
               </DialogTitle>
               <DialogDescription>Changes reach the public pages within a minute or two.</DialogDescription>

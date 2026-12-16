@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseGhsToPesewas, pesewasToInput } from "../money";
+import { parseGhsToPesewas, pesewasToInput, shortGhs } from "../money";
 
 describe("parseGhsToPesewas", () => {
   it.each([
@@ -28,5 +28,13 @@ describe("pesewasToInput", () => {
     for (const p of [0, 5, 29, 15050, 125000]) {
       expect(parseGhsToPesewas(pesewasToInput(p))).toBe(p);
     }
+  });
+});
+
+describe("shortGhs", () => {
+  it("drops .00 on whole cedis and keeps real pesewas", () => {
+    expect(shortGhs("GHS 1,000.00")).toBe("GHS 1,000");
+    expect(shortGhs("GHS 12.50")).toBe("GHS 12.50");
+    expect(shortGhs("GHS 100.05")).toBe("GHS 100.05");
   });
 });

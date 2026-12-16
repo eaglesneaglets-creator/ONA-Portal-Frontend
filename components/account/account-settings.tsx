@@ -72,7 +72,7 @@ function ProfileCard({ user }: { user: User }) {
     <Card>
       <form ref={formRef} onSubmit={save} noValidate>
         <CardHeader>
-          <CardTitle className="text-[18px] font-black">Your details</CardTitle>
+          <CardTitle className="text-[18px] font-bold">Your details</CardTitle>
           <CardDescription>The name and number ONA uses for your bookings and receipts.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 pt-2">
@@ -149,7 +149,7 @@ function PasswordCard() {
     <Card>
       <form ref={formRef} onSubmit={save} noValidate>
         <CardHeader>
-          <CardTitle className="text-[18px] font-black">Password</CardTitle>
+          <CardTitle className="text-[18px] font-bold">Password</CardTitle>
           <CardDescription>Changing it signs you out on every other phone or computer.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 pt-2">

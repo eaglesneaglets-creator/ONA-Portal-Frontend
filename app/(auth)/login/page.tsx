@@ -33,7 +33,7 @@ function LoginForm() {
     <>
       <ModeSwitch active="login" query={params.toString()} />
 
-      <h1 className="mb-[5px] text-[26px] font-black tracking-tight text-ink">Welcome back</h1>
+      <h1 className="mb-1 text-[26px] font-bold tracking-tight text-ink">Sign in to ONA</h1>
       <p className="mb-6 text-[13.5px] text-ink-dim">
         Sign in to your bookings, projects and messages.
       </p>

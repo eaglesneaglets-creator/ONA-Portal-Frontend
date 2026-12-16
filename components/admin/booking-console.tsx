@@ -159,7 +159,7 @@ export function BookingLink({ id, reference }: { id: string; reference: string }
 /** A customer's first ever booking: worth a warmer welcome on the day. */
 function FirstVisit() {
   return (
-    <span className="inline-flex flex-none items-center rounded-full bg-ona-gradient px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-white">
+    <span className="inline-flex flex-none items-center rounded-sm bg-ona-red/10 px-1.5 py-0.5 text-[12px] font-bold text-ona-red">
       First visit
     </span>
   );
@@ -168,7 +168,7 @@ function FirstVisit() {
 /** The phone row's quieter first-visit mark: a dot with a label for screen readers. */
 function FirstVisitDot() {
   return (
-    <span className="flex-none rounded-full bg-ona-gradient px-1.5 py-px text-[10.5px] font-black uppercase tracking-wider text-white">
+    <span className="flex-none rounded-sm bg-ona-red/10 px-1.5 py-0.5 text-[12px] font-bold text-ona-red">
       New
       <span className="sr-only"> — first visit</span>
     </span>
@@ -210,7 +210,7 @@ export function BookingList({
       <div className="flex flex-col gap-2">
         {byDay(rows).map(({ day, items }) => (
           <section key={day} aria-label={day} className="flex flex-col gap-2">
-            <h2 className="px-1 text-[13px] font-bold tracking-[0.06em] text-ink-dim uppercase">{day}</h2>
+            <h2 className="px-1 text-[13px] font-bold text-ink-dim">{day}</h2>
             <ul className="overflow-hidden rounded-2xl border border-border-default bg-surface">
               {items.map((b) => (
                 <li key={b.id} data-testid="admin-booking-row" className="border-b border-border-soft last:border-b-0">
@@ -221,7 +221,7 @@ export function BookingList({
                     className="flex min-h-[72px] w-full items-center gap-3 px-3.5 py-2.5 text-left outline-none focus-visible:bg-surface-sunk"
                   >
                     <span className="flex w-12 flex-none flex-col tabular-nums">
-                      <b className="text-[16px] font-black text-ink">{fmtTime(b.start_at)}</b>
+                      <b className="text-[16px] font-bold text-ink">{fmtTime(b.start_at)}</b>
                       <span className="text-[13px] text-ink-dim">{hours(b)} h</span>
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -468,7 +468,7 @@ function TransitionDialog({
       {b && copy ? (
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-[18px] font-black">{copy.title(b.reference)}</DialogTitle>
+            <DialogTitle className="text-[18px] font-bold">{copy.title(b.reference)}</DialogTitle>
             <DialogDescription>{copy.body(b)}</DialogDescription>
           </DialogHeader>
 
@@ -600,7 +600,7 @@ function BookingSheet({ id, version, onClose }: { id: string | null; version: nu
         className="w-full gap-0 overflow-y-auto p-0 data-[side=right]:sm:max-w-lg data-[side=bottom]:max-h-[92dvh] data-[side=bottom]:rounded-t-[22px]"
       >
         <SheetHeader className="border-b border-border-soft p-5 pr-14">
-          <SheetTitle className="flex flex-wrap items-center gap-2 text-[19px] font-black">
+          <SheetTitle className="flex flex-wrap items-center gap-2 text-[19px] font-bold">
             {d ? (
               <>
                 <span className="font-mono">{d.reference}</span>
@@ -1130,7 +1130,7 @@ function RecordRefund({ txn }: { txn: StaffTransaction }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h3 className="mb-2 text-[12px] font-bold uppercase tracking-wide text-ink-mute">{title}</h3>
+      <h3 className="mb-2 text-[13px] font-bold text-ink-mute">{title}</h3>
       {children}
       <Separator className="mt-5" />
     </section>

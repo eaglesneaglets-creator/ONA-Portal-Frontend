@@ -29,7 +29,7 @@ function ResetForm() {
   if (!uid || !token) {
     return (
       <>
-        <h1 className="mb-[5px] text-[26px] font-black tracking-tight text-ink">This link is incomplete</h1>
+        <h1 className="mb-[5px] text-[26px] font-bold tracking-tight text-ink">This link is incomplete</h1>
         <p className="mb-6 text-[14px] leading-relaxed text-ink-dim">
           Open the link from your email again, or ask for a new one.
         </p>
@@ -43,7 +43,7 @@ function ResetForm() {
   if (done) {
     return (
       <div role="status">
-        <h1 className="mb-[5px] text-[26px] font-black tracking-tight text-ink">
+        <h1 className="mb-[5px] text-[26px] font-bold tracking-tight text-ink">
           {welcome ? "You're all set" : "Password updated"}
         </h1>
         <p className="mb-6 text-[14px] leading-relaxed text-ink-dim">
@@ -75,7 +75,7 @@ function ResetForm() {
 
   return (
     <>
-      <h1 className="mb-[5px] text-[26px] font-black tracking-tight text-ink">
+      <h1 className="mb-[5px] text-[26px] font-bold tracking-tight text-ink">
         {welcome ? "Welcome to ONA Records" : "Choose a new password"}
       </h1>
       <p className="mb-6 text-[13.5px] text-ink-dim">

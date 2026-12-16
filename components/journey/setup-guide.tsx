@@ -76,8 +76,8 @@ export function SetupGuide({
       <div className={cn("bg-ona-wash relative px-5 py-5 max-md:px-4 max-md:py-4 sm:px-6", !collapsed && "border-b border-border-soft")}>
         <div className="flex items-start gap-4">
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-ona-red">{eyebrow}</p>
-            <h2 className="mt-0.5 text-[clamp(20px,2.4vw,24px)] font-black leading-tight tracking-tight text-ink text-balance">{title}</h2>
+            <p className="text-[13px] font-bold text-ona-red">{eyebrow}</p>
+            <h2 className="mt-0.5 text-[clamp(20px,2.4vw,24px)] font-bold leading-tight tracking-tight text-ink text-balance">{title}</h2>
             <p className={cn("mt-1 max-w-[62ch] text-[14.5px] text-ink-dim", collapsed && "max-md:hidden")}>{subtitle}</p>
             <div className="mt-4 flex flex-wrap items-center gap-3 max-md:mt-3">
               <span className="rounded-full border border-border-default bg-surface px-3 py-1 text-[13px] font-bold tabular-nums text-ink" data-testid={testId ? `${testId}-count` : undefined}>
@@ -121,7 +121,7 @@ export function SetupGuide({
           <div className="grid gap-1">
             {groups.map((g) => (
               <div key={g || "all"}>
-                {g ? <p className="px-3 pb-1 pt-3 text-[11.5px] font-bold uppercase tracking-[0.12em] text-ink-mute">{g}</p> : null}
+                {g ? <p className="px-3 pb-1 pt-3 text-[13px] font-bold text-ink-mute">{g}</p> : null}
                 <ol className="grid gap-1">
                   {items
                     .filter((i) => (i.group ?? "") === g)
@@ -177,7 +177,7 @@ function Step({ item, open, onToggle }: { item: GuideItem; open: boolean; onTogg
 
 function StatusRing({ done, tone, urgent }: { done: boolean; tone?: "warn"; urgent?: boolean }) {
   if (done && tone === "warn") {
-    return <span aria-hidden="true" className="grid size-7 flex-none place-items-center rounded-full bg-warn-bg text-[13px] font-black text-warn">!</span>;
+    return <span aria-hidden="true" className="grid size-7 flex-none place-items-center rounded-full bg-warn-bg text-[13px] font-bold text-warn">!</span>;
   }
   if (done) {
     return (

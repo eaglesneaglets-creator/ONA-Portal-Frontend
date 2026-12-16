@@ -136,7 +136,7 @@ export function SpotlightTour({ stops, open, onDone }: { stops: TourStop[]; open
         style={{ top, left, width: cardW }}
       >
         <div className="mb-1 flex items-center justify-between gap-3">
-          <span className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-white/80">
+          <span className="text-[13px] font-bold text-white/80">
             {i + 1} of {live.length}
           </span>
           <button type="button" onClick={end} className="grid size-11 place-items-center rounded-md text-white/85 hover:bg-white/15 md:size-8" aria-label="Skip the tour">
@@ -148,7 +148,7 @@ export function SpotlightTour({ stops, open, onDone }: { stops: TourStop[]; open
             <span key={n} className={`h-1 flex-1 rounded-full ${n <= i ? "bg-white" : "bg-white/30"}`} />
           ))}
         </div>
-        <h2 id="tour-title" className="text-[18px] font-black leading-tight">{stop.title}</h2>
+        <h2 id="tour-title" className="text-[18px] font-bold leading-tight">{stop.title}</h2>
         <p id="tour-body" className="mt-1 text-[14px] leading-relaxed text-white/90">{stop.body}</p>
         <div className="mt-4 flex items-center justify-between gap-2">
           <Button type="button" variant="ghost" size="sm" className="h-11 text-white hover:bg-white/15 hover:text-white md:h-9" onClick={end}>
