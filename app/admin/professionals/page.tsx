@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { useFields, useSaveState } from "@/hooks/use-save-state";
+import { ProReview } from "@/components/admin/pro-review";
 import { FormError } from "@/components/auth/fields";
 import { Pager, SearchBox } from "@/components/dashboard/list-controls";
 import { PageHeader } from "@/components/dashboard/page-header";
@@ -37,7 +38,9 @@ import { parseGhsToPesewas, pesewasToInput } from "@/lib/money";
  * and notes never leave this console; customers see a stage name and skills.
  */
 export default function AdminProfessionalsPage() {
-  const { data, search, page, setPage, onSearch, refresh } = usePagedList((q) => adminApi.professionals(q));
+  const [waiting, setWaiting] = useState(false);
+  const { data, search, page, setPage, onSearch, refresh } = usePagedList(
+    (q) => adminApi.professionals({ ...q, review: waiting ? "waiting" : undefined }), [waiting]);
   const [editing, setEditing] = useState<Professional | "new" | null>(null);
   const isMobile = useIsMobile();
 
@@ -53,7 +56,15 @@ export default function AdminProfessionalsPage() {
           </Button>
         }
       />
-      <div className="mb-4">
+      <div className="mb-4 grid gap-3">
+        <div role="group" aria-label="Show" className="flex gap-2">
+          {([false, true] as const).map((w) => (
+            <Button key={String(w)} type="button" variant={waiting === w ? "default" : "outline"} aria-pressed={waiting === w}
+              className="h-11 flex-1 sm:flex-none md:h-9" onClick={() => { setWaiting(w); setPage(1); }}>
+              {w ? "Waiting for review" : "All"}
+            </Button>
+          ))}
+        </div>
         <SearchBox label="Search professionals" placeholder="Name, stage name, email or phone" onSearch={onSearch} />
       </div>
 
@@ -64,9 +75,9 @@ export default function AdminProfessionalsPage() {
       ) : data.results.length === 0 ? (
         <EmptyState
           icon={UserRoundCog}
-          title={search ? "No professionals match" : "No professionals yet"}
-          body={search ? "Try another name." : "Add the people ONA works with, so they can be assigned to sessions and jobs."}
-          action={search ? undefined : <Button className="h-11" onClick={() => setEditing("new")}>Add professional</Button>}
+          title={search ? "No professionals match" : waiting ? "Nothing waiting for review" : "No professionals yet"}
+          body={search ? "Try another name." : waiting ? "Profiles professionals send to ONA show up here." : "Add the people ONA works with, so they can be assigned to sessions and jobs."}
+          action={search || waiting ? undefined : <Button className="h-11" onClick={() => setEditing("new")}>Add professional</Button>}
         />
       ) : (
         <>
@@ -83,6 +94,7 @@ export default function AdminProfessionalsPage() {
                     <span className="flex items-center justify-between gap-2">
                       <b className="text-ink">{p.stage_name || p.name}</b>
                       <span className="flex gap-1">
+                        <ReviewBadge review={p.review} />
                         <AccountBadge account={p.account} />
                         {p.is_active ? null : <Badge variant="outline">Inactive</Badge>}
                       </span>
@@ -125,6 +137,7 @@ export default function AdminProfessionalsPage() {
                     <span className="flex flex-wrap gap-1">
                       {p.is_active ? <Badge className="bg-ok-bg text-ok">Active</Badge> : <Badge variant="outline">Inactive</Badge>}
                       <AccountBadge account={p.account} />
+                      <ReviewBadge review={p.review} />
                     </span>
                   </TableCell>
                 </TableRow>
@@ -138,6 +151,10 @@ export default function AdminProfessionalsPage() {
       <ProfessionalDialog
         target={editing}
         onClose={() => setEditing(null)}
+        onReviewed={(p) => {
+          setEditing(p);
+          refresh();
+        }}
         onSaved={(p, created) => {
           setEditing(null);
           toast.success(created ? `${p.stage_name || p.name} added.` : `${p.stage_name || p.name} saved.`);
@@ -146,6 +163,13 @@ export default function AdminProfessionalsPage() {
       />
     </div>
   );
+}
+
+function ReviewBadge({ review }: { review: Professional["review"] }) {
+  if (review === "waiting") return <Badge className="bg-warn-bg text-warn">Waiting for review</Badge>;
+  if (review === "not_yet") return <Badge variant="outline">Sent back</Badge>;
+  if (review === "approved") return <Badge className="bg-ok-bg text-ok">Approved</Badge>;
+  return null;
 }
 
 function AccountBadge({ account }: { account: Professional["account"] }) {
@@ -205,10 +229,12 @@ function Skills({ skills }: { skills: string[] }) {
 function ProfessionalDialog({
   target,
   onClose,
+  onReviewed,
   onSaved,
 }: {
   target: Professional | "new" | null;
   onClose: () => void;
+  onReviewed: (p: Professional) => void;
   onSaved: (p: Professional, created: boolean) => void;
 }) {
   const open = target !== null;
@@ -223,6 +249,7 @@ function ProfessionalDialog({
             </DialogTitle>
             <DialogDescription>Contact details and notes stay with ONA. Customers see the stage name and skills.</DialogDescription>
           </DialogHeader>
+          {existing ? <ProReview pro={existing} onChange={onReviewed} /> : null}
           <ProfessionalForm key={existing?.id ?? "new"} existing={existing} onCancel={onClose} onSaved={onSaved} />
         </DialogContent>
       ) : null}

@@ -10,6 +10,7 @@
 import { api, type Page } from "@/lib/api/client";
 import type { Booking } from "@/lib/api/bookings";
 import type { KycStatus } from "@/lib/api/kyc";
+import type { ProProfile } from "@/lib/api/pro";
 
 export interface CustomerBrief {
   id: string;
@@ -326,6 +327,13 @@ export interface Professional {
   is_active: boolean;
   /** Their login (v0.2): none yet, invited (no password chosen), or signed up. */
   account: null | "invited" | "active";
+  /** ONA's review of their profile (v0.2); null with no login. */
+  review: null | "draft" | "waiting" | "not_yet" | "approved";
+  submitted_at: string | null;
+  review_note: string;
+  /** Staff saw their ID in person: when, and who ("" when not). */
+  id_seen_at: string | null;
+  id_seen_by: string;
   created_at: string;
   updated_at: string;
 }
@@ -438,8 +446,21 @@ export const adminApi = {
       { retries: 0 },
     ),
 
-  professionals: (q: { search?: string; is_active?: boolean; page?: number; page_size?: number }) =>
+  professionals: (q: { search?: string; is_active?: boolean; page?: number; page_size?: number;
+    review?: "waiting"; unlinked?: "1" }) =>
     api.get<Page<Professional>>(`/admin/professionals/${qs({ page_size: PAGE_SIZE, ...q, is_active: q.is_active === undefined ? undefined : String(q.is_active) })}`),
+  professionalProfile: (id: string) => api.get<ProProfile>(`/admin/professionals/${id}/profile/`),
+  approveProfessional: (id: string) =>
+    api.post<Professional>(`/admin/professionals/${id}/approve/`, {}, { retries: 0 }),
+  notYetProfessional: (id: string, note: string) =>
+    api.post<Professional>(`/admin/professionals/${id}/not-yet/`, { note }, { retries: 0 }),
+  setIdSeen: (id: string, seen: boolean) =>
+    seen
+      ? api.post<Professional>(`/admin/professionals/${id}/id-seen/`, {}, { retries: 0 })
+      : api.delete<Professional>(`/admin/professionals/${id}/id-seen/`, { retries: 0 }),
+  /** Move this record's login and profile onto the ONA record `into`; returns that record. */
+  mergeProfessional: (id: string, into: string) =>
+    api.post<Professional>(`/admin/professionals/${id}/merge/`, { into }, { retries: 0 }),
   createProfessional: (input: ProfessionalInput) =>
     api.post<Professional>("/admin/professionals/", input, { retries: 0 }),
   updateProfessional: (id: string, input: Partial<ProfessionalInput>) =>

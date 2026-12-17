@@ -267,6 +267,7 @@ function TabBar({
   return (
     <nav
       aria-label="Main"
+      data-tab-bar=""
       className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border-default bg-surface/95 px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden"
     >
       {tabs.map((tab) => (

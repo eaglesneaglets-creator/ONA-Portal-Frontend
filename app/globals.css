@@ -501,6 +501,14 @@
   html { scroll-behavior: smooth; }
 }
 
+/* Portals on a phone: a field or button the browser scrolls to (focus, an
+   error, find-in-page) stops above the fixed tab bar, not behind it. */
+@media (width < 48rem) {
+  html:has([data-tab-bar]) {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* The landing hero: the brand gradient taken deep enough for white text,
    lit by its own two ends — blue top left, red lower right. Every colour is
    mixed from the brand tokens. */

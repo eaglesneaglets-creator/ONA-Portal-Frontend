@@ -27,7 +27,7 @@ const GROUPS: NavGroup[] = [
   {
     label: "Profile",
     items: [
-      { href: "/pro/profile", label: "My profile", icon: UserRound, pending: true },
+      { href: "/pro/profile", label: "My profile", icon: UserRound },
       { href: "/pro/status", label: "Approval status", icon: BadgeCheck, pending: true },
       // In the account menu and the phone's More sheet; hidden so the header can name it.
       { href: "/pro/settings", label: "Settings", hidden: true },
@@ -35,8 +35,10 @@ const GROUPS: NavGroup[] = [
   },
 ];
 
-// shortcut: one tab until the profile builder ships (v0.2 slice 2), which adds Profile.
-const TABS: TabItem[] = [{ href: "/pro", label: "Home", icon: House }];
+const TABS: TabItem[] = [
+  { href: "/pro", label: "Home", icon: House },
+  { href: "/pro/profile", label: "Profile", icon: UserRound },
+];
 
 export default function ProShell({ children }: { children: React.ReactNode }) {
   return (
